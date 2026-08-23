@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    /* iOS enlarges text on rotation unless told not to. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /*
+   * iPhone safe areas.
+   *
+   * The page paints edge to edge (viewportFit: cover), so it must pad itself
+   * back out of the rounded corners, the Dynamic Island and the home indicator.
+   * Applied on body rather than per-component so nothing can be missed.
+   */
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /*
+   * Touch targets.
+   *
+   * Apple's guidance is 44×44pt minimum. Several controls here are small mono
+   * chips that would otherwise land near 30px, so on touch devices they get
+   * padded to the floor. Pointer devices keep the tighter, more typographic
+   * spacing.
+   */
+  /*
+   * The library wall's spines are 12px wide — the width a book spine deserves.
+   * On touch devices that is not something a finger can hit, so the hit target
+   * widens while the drawn spine keeps its proportions. Same answer as the
+   * citation graph's invisible circles: separate the mark from the target.
+   */
+  .spine-hit {
+    min-width: 12px;
+  }
+  @media (pointer: coarse) {
+    .spine-hit {
+      min-width: 44px;
+    }
+  }
+
+  @media (pointer: coarse) {
+    /*
+     * `min-height` does nothing on a non-replaced INLINE element, so these must
+     * also become inline-flex or the rule silently accomplishes nothing — which
+     * is exactly what an earlier version of this block did.
+     */
+    button,
+    label.radio-chip,
+    summary,
+    [role='button'],
+    .nav-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    input[type='range'] {
+      height: 44px;
+    }
+  }
+
+  /*
+   * Links inside running prose are deliberately NOT inflated to 44px. They are
+   * part of a sentence, and forcing them to a tap-target height would blow the
+   * line spacing apart. The 44px floor applies to controls and navigation —
+   * things a reader aims at — not to words in a paragraph.
+   */
+
+  body {
+    @apply bg-ground-900 font-body text-base text-ink-900 antialiased;
+  }
+
+  /* Every number on this site lines up in a column somewhere. */
+  .font-mono,
+  code,
+  kbd,
+  samp {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'zero' 1;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* One focus treatment, everywhere, always visible. */
+  :focus-visible {
+    outline: 2px solid theme('colors.signal.500');
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .on-ground :focus-visible {
+    outline-color: theme('colors.signal.300');
+  }
+}
+
+@layer components {
+  /*
+   * Booktabs. LaTeX academic tables have exactly three rules and NEVER a
+   * vertical one: a heavy \toprule, a hairline \midrule under the header, and a
+   * heavy \bottomrule. This is the most recognisable signature of an ML paper's
+   * table, so every table on this site is set with it.
+   */
+  .booktabs {
+    @apply w-full border-collapse text-sm;
+  }
+  .booktabs thead th {
+    @apply border-b-hair border-b-rule-hair pb-2 pt-2 text-left align-bottom font-medium text-ink-700;
+  }
+  .booktabs thead {
+    @apply border-t-heavy border-t-rule-heavy;
+  }
+  .booktabs tbody {
+    @apply border-b-heavy border-b-rule-heavy;
+  }
+  .booktabs td {
+    @apply py-2 pr-6 align-baseline text-ink-900;
+  }
+  .booktabs td:last-child,
+  .booktabs th:last-child {
+    @apply pr-0;
+  }
+  .booktabs .num {
+    @apply font-mono tabular-nums;
+  }
+
+  /*
+   * The short rule above a footnote, as the papers set it.
+   *
+   * The rule is short; the TEXT is not. Putting the width on the element itself
+   * squeezed every footnote on the site into a 4rem column, so the rule is drawn
+   * as a pseudo-element instead and the paragraph keeps its natural measure.
+   */
+  .footnote-rule {
+    @apply relative mt-6 pt-3;
+  }
+  .footnote-rule::before {
+    content: '';
+    @apply absolute left-0 top-0 w-16 border-t-hair border-t-rule-hair;
+  }
+
+  /*
+   * The arXiv margin stamp. On page 1 of every arXiv preprint the identifier is
+   * set rotated in the left margin, reading bottom-to-top:
+   *
+   *     arXiv:1706.03762v7  [cs.CL]  2 Aug 2023
+   *
+   * It is the one typographic device that belongs to this subject and to nothing
+   * else, so it carries page identity on the left rail throughout the site.
+   */
+  .margin-stamp {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-orientation: mixed;
+  }
+
+  /*
+   * Beam ink. The reserved hue is exposed to visualizations as two roles rather
+   * than as raw colour classes, so a component asks for "the strong beam" and
+   * cannot reach for an unvalidated step.
+   *
+   * Both are approved for the paper surface: signal-700 measures 7.08:1 and
+   * signal-400 measures 3.06:1, each clearing the 3:1 mark floor. Head identity
+   * rides on this lightness difference plus a dash pattern — never on a second
+   * hue, because the system has exactly one.
+   */
+  .beam-scope {
+    --beam-strong: theme('colors.signal.700');
+    --beam-soft: theme('colors.signal.400');
+  }
+
+  /*
+   * A chip whose radio input is visually hidden. The ring has to be drawn on the
+   * chip, and it has to be drawn in the system's focus colour: a bare
+   * `outline` utility inherits currentColor, which on the selected (dark) chip
+   * resolves to paper-white and on an unselected one to body ink — in both cases
+   * silently not the focus token.
+   *
+   * `:has(:focus-visible)` rather than `:focus-within` so a mouse click does not
+   * leave a ring behind, matching the global :focus-visible behaviour.
+   */
+  .radio-chip:has(:focus-visible) {
+    outline: 2px solid theme('colors.signal.500');
+    outline-offset: 2px;
+  }
+
+  /*
+   * The glossary definition panel.
+   *
+   * It must be OUT OF FLOW. Rendered as a block inside a paragraph it split the
+   * sentence in half and left an orphaned fragment starting mid-clause
+   * ("…becomes a list of tokens" / panel / ". Punctuation counts separately…"),
+   * which is worse than not offering the definition at all.
+   *
+   * On a phone it is a sheet pinned to the bottom of the viewport — always fully
+   * on screen regardless of where the word sits in the line, and clear of the
+   * home indicator. On a pointer device it is a popover under the word.
+   */
+  .term-panel {
+    @apply z-tooltip border-hair border-rule-heavy bg-paper-100 p-4 text-left;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px rgb(14 21 28 / 0.18);
+  }
+
+  @media (min-width: 640px) {
+    .term-panel {
+      position: absolute;
+      top: 100%;
+      bottom: auto;
+      right: auto;
+      width: 22rem;
+      margin-top: 0.5rem;
+      padding-bottom: 1rem;
+      box-shadow: 0 6px 20px rgb(14 21 28 / 0.14);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

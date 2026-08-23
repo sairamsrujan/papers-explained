@@ -1,0 +1,11 @@
+# Dependencies and build artifacts
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# OS noise
+.DS_Store
+
+# Local tool settings
+.claude/

@@ -1,0 +1,77 @@
+import { z } from 'zod';
+
+/**
+ * The facts registry.
+ *
+ * Every number rendered anywhere on this site resolves through here, and every
+ * entry must carry a locator pointing at where it lives in the PDF. That is the
+ * mechanism behind the site's central claim: a reader can take any figure on the
+ * page back to the exact table, section or caption it came from.
+ *
+ * A fact with no locator fails the test suite. There is no way to add an
+ * untraceable number without the build going red.
+ */
+
+export const PAPERS = {
+  '1706.03762v7': {
+    arxivId: '1706.03762v7',
+    title: 'Attention Is All You Need',
+    stamp: 'arXiv:1706.03762v7  [cs.CL]  2 Aug 2023',
+    year: 2017,
+  },
+  '1409.3215v3': {
+    arxivId: '1409.3215v3',
+    title: 'Sequence to Sequence Learning with Neural Networks',
+    stamp: 'arXiv:1409.3215v3  [cs.CL]  14 Dec 2014',
+    year: 2014,
+  },
+  '2405.20139v1': {
+    arxivId: '2405.20139v1',
+    title: 'GNN-RAG: Graph Neural Retrieval for Large Language Model Reasoning',
+    stamp: 'arXiv:2405.20139v1  [cs.CL]  30 May 2024',
+    year: 2024,
+  },
+  'k3-tech-report': {
+    arxivId: 'k3_tech_report',
+    title: 'Kimi K3: Open Frontier Intelligence',
+    stamp: 'Kimi K3 Technical Report',
+    year: 2026,
+  },
+} as const;
+
+export type PaperId = keyof typeof PAPERS;
+
+export const FactSchema = z.object({
+  /** Stable dotted id, e.g. `transformer.bleu.enfr.table2`. */
+  id: z.string().regex(/^[a-z0-9]+(\.[a-z0-9_]+)+$/),
+  value: z.union([z.number(), z.string()]),
+  unit: z.string().optional(),
+  paper: z.custom<PaperId>((v) => typeof v === 'string' && v in PAPERS),
+  /** Where in the PDF. Never empty — this is the whole point. */
+  locator: z.string().min(3),
+  /** What the number means, in the reader's language. */
+  label: z.string().min(1),
+  /** Anything a careful reader deserves to know, e.g. a conflicting figure. */
+  note: z.string().optional(),
+});
+
+export type Fact = z.infer<typeof FactSchema>;
+
+export function defineFacts<T extends string>(facts: Record<T, Fact>): Record<T, Fact> {
+  for (const [key, fact] of Object.entries(facts) as [string, Fact][]) {
+    FactSchema.parse(fact);
+    if (key !== fact.id) {
+      throw new Error(`fact key "${key}" does not match its id "${fact.id}"`);
+    }
+  }
+  return facts;
+}
+
+/** Formats a fact's value for display; numbers keep the paper's own precision. */
+export function formatValue(fact: Fact): string {
+  return typeof fact.value === 'number' ? String(fact.value) : fact.value;
+}
+
+export function citationOf(fact: Fact): string {
+  return `${PAPERS[fact.paper].arxivId}, ${fact.locator}`;
+}
