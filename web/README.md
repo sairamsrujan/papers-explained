@@ -53,6 +53,8 @@ cd out && python3 -m http.server 3100
 | `/` | Lineage graph across the four papers |
 | `/library` | All 55 papers on disk as spines in publication order — filterable, checksummed |
 | `/paper/attention-is-all-you-need` | Tier 1 — the Transformer |
+| `/paper/resnet` | Scroll-driven walkthrough — the residual fix, animated from Table 2 and Table 4 |
+| `/paper/bert` | Scroll-driven walkthrough — masking, NSP, fine-tuning, ablations |
 | `/paper/sequence-to-sequence` | Tier 1 — Seq2Seq |
 | `/paper/gnn-rag` | Tier 2 — knowledge-graph QA |
 | `/viz/attention-beams` | The Figure 4 visualization, standalone |

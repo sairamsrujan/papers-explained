@@ -2,6 +2,8 @@ import { transformerFacts } from './transformer';
 import { seq2seqFacts } from './seq2seq';
 import { gnnragFacts } from './gnnrag';
 import { kimiFacts } from './kimi';
+import { resnetFacts } from './resnet';
+import { bertFacts } from './bert';
 import { type Fact, PAPERS, citationOf, formatValue } from './schema';
 
 export { PAPERS, citationOf, formatValue };
@@ -14,6 +16,8 @@ export const FACTS = {
   ...seq2seqFacts,
   ...gnnragFacts,
   ...kimiFacts,
+  ...resnetFacts,
+  ...bertFacts,
 } as const;
 
 export type FactId = keyof typeof FACTS;

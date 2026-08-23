@@ -120,7 +120,7 @@ export const LIBRARY: LibraryEntry[] = [
   e('batchnorm', 'Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift', 2015, 'Ioffe & Szegedy', 'ICML 2015', ['training', 'vision'],
     'Normalising layer inputs let far deeper nets train faster and more stably — a default ingredient ever since.'),
   e('resnet', 'Deep Residual Learning for Image Recognition', 2015, 'He et al.', 'CVPR 2016', ['vision', 'architecture'],
-    'Skip connections made hundred-layer networks trainable; residual blocks became the grammar of depth everywhere.'),
+    'Skip connections made hundred-layer networks trainable; residual blocks became the grammar of depth everywhere.', { href: '/paper/resnet/' }),
 
   // --- language before the LLM era ----------------------------------------------
   e('word2vec', 'Efficient Estimation of Word Representations in Vector Space', 2013, 'Mikolov et al.', 'ICLR 2013', ['language'],
@@ -180,7 +180,7 @@ export const LIBRARY: LibraryEntry[] = [
 
   // --- LLM pre-training thread ------------------------------------------------------------------
   e('bert', 'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding', 2018, 'Devlin et al.', 'NAACL 2019', ['language'],
-    'Mask-and-predict pre-training over plain text transferred to eleven NLP benchmarks at once — fine-tuning went universal.'),
+    'Mask-and-predict pre-training over plain text transferred to eleven NLP benchmarks at once — fine-tuning went universal.', { href: '/paper/bert/' }),
   e('t5', 'Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer', 2019, 'Raffel et al.', 'JMLR 2020', ['language'],
     'Every task recast as text in, text out — one framework, one scale-up path for all of transfer learning.'),
   e('gpt2', 'Language Models are Unsupervised Multitask Learners', 2019, 'Radford et al.', 'OpenAI', ['language', 'frontier'],

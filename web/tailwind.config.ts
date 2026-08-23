@@ -197,6 +197,12 @@ const config: Config = {
         step: '2.25rem 1fr',
         'step-wide': '3rem 1fr',
         glossary: '13rem 1fr',
+        /*
+         * The scroll-driven explainer layout: a sticky architecture figure on
+         * one side, the chapters of prose that drive it on the other. Named so
+         * the split is a token, not a magic number at every call site.
+         */
+        scrolly: 'minmax(18rem, 46%) minmax(0, 1fr)',
       },
     },
   },

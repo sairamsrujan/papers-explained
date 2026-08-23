@@ -37,6 +37,18 @@ export const PAPERS = {
     stamp: 'Kimi K3 Technical Report',
     year: 2026,
   },
+  '1512.03385': {
+    arxivId: '1512.03385',
+    title: 'Deep Residual Learning for Image Recognition',
+    stamp: 'arXiv:1512.03385  [cs.CV]  10 Dec 2015',
+    year: 2015,
+  },
+  '1810.04805': {
+    arxivId: '1810.04805',
+    title: 'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding',
+    stamp: 'arXiv:1810.04805  [cs.CL]  24 May 2019',
+    year: 2019,
+  },
 } as const;
 
 export type PaperId = keyof typeof PAPERS;

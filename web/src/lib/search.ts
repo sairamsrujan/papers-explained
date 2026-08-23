@@ -27,6 +27,8 @@ export interface SearchEntry {
 
 const PAGES: SearchEntry[] = [
   { kind: 'page', title: 'The Library', detail: 'All 55 papers on disk, drawn as spines in publication order', href: '/library/' },
+  { kind: 'page', title: 'ResNet', detail: 'Deep Residual Learning — the shortcut that made depth trainable', href: '/paper/resnet/' },
+  { kind: 'page', title: 'BERT', detail: 'Masked language modelling and the fine-tuning recipe', href: '/paper/bert/' },
   { kind: 'page', title: 'Attention Is All You Need', detail: 'The Transformer, explained from zero', href: '/paper/attention-is-all-you-need/' },
   { kind: 'page', title: 'Sequence to Sequence Learning', detail: 'Two LSTMs and the reversal trick', href: '/paper/sequence-to-sequence/' },
   { kind: 'page', title: 'GNN-RAG', detail: 'Graph retrieval for language models', href: '/paper/gnn-rag/' },

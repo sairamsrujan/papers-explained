@@ -140,6 +140,22 @@ export default function HomePage() {
             </li>
             <li>
               <Link
+                href="/paper/resnet/"
+                className="font-mono text-sm text-chalk-000 underline decoration-rule-ondark underline-offset-4 hover:decoration-chalk-300"
+              >
+                ResNet →
+              </Link>{' '}
+              and{' '}
+              <Link
+                href="/paper/bert/"
+                className="font-mono text-sm text-chalk-000 underline decoration-rule-ondark underline-offset-4 hover:decoration-chalk-300"
+              >
+                BERT →
+              </Link>{' '}
+              Scroll-driven architecture walkthroughs, animated from the papers&rsquo; own tables.
+            </li>
+            <li>
+              <Link
                 href="/viz/attention-beams/"
                 className="font-mono text-sm text-chalk-000 underline decoration-rule-ondark underline-offset-4 hover:decoration-chalk-300"
               >
