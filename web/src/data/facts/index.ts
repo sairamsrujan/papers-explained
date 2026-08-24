@@ -4,6 +4,9 @@ import { gnnragFacts } from './gnnrag';
 import { kimiFacts } from './kimi';
 import { resnetFacts } from './resnet';
 import { bertFacts } from './bert';
+import { ganFacts } from './gan';
+import { ddpmFacts } from './ddpm';
+import { agzFacts } from './agz';
 import { type Fact, PAPERS, citationOf, formatValue } from './schema';
 
 export { PAPERS, citationOf, formatValue };
@@ -18,6 +21,9 @@ export const FACTS = {
   ...kimiFacts,
   ...resnetFacts,
   ...bertFacts,
+  ...ganFacts,
+  ...ddpmFacts,
+  ...agzFacts,
 } as const;
 
 export type FactId = keyof typeof FACTS;

@@ -145,12 +145,33 @@ export default function HomePage() {
               >
                 ResNet →
               </Link>{' '}
-              and{' '}
+              ·{' '}
               <Link
                 href="/paper/bert/"
                 className="font-mono text-sm text-chalk-000 underline decoration-rule-ondark underline-offset-4 hover:decoration-chalk-300"
               >
                 BERT →
+              </Link>{' '}
+              ·{' '}
+              <Link
+                href="/paper/gan/"
+                className="font-mono text-sm text-chalk-000 underline decoration-rule-ondark underline-offset-4 hover:decoration-chalk-300"
+              >
+                GAN →
+              </Link>{' '}
+              ·{' '}
+              <Link
+                href="/paper/ddpm/"
+                className="font-mono text-sm text-chalk-000 underline decoration-rule-ondark underline-offset-4 hover:decoration-chalk-300"
+              >
+                Diffusion →
+              </Link>{' '}
+              ·{' '}
+              <Link
+                href="/paper/alphago-zero/"
+                className="font-mono text-sm text-chalk-000 underline decoration-rule-ondark underline-offset-4 hover:decoration-chalk-300"
+              >
+                AlphaGo Zero →
               </Link>{' '}
               Scroll-driven architecture walkthroughs, animated from the papers&rsquo; own tables.
             </li>

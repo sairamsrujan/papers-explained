@@ -55,6 +55,9 @@ cd out && python3 -m http.server 3100
 | `/paper/attention-is-all-you-need` | Tier 1 — the Transformer |
 | `/paper/resnet` | Scroll-driven walkthrough — the residual fix, animated from Table 2 and Table 4 |
 | `/paper/bert` | Scroll-driven walkthrough — masking, NSP, fine-tuning, ablations |
+| `/paper/gan` | Scroll-driven walkthrough — the minimax game and its equilibrium |
+| `/paper/ddpm` | Scroll-driven walkthrough — the noise chain, ε-prediction, the U-Net |
+| `/paper/alphago-zero` | Scroll-driven walkthrough — the self-play loop, from blank board to Elo 5,185 |
 | `/paper/sequence-to-sequence` | Tier 1 — Seq2Seq |
 | `/paper/gnn-rag` | Tier 2 — knowledge-graph QA |
 | `/viz/attention-beams` | The Figure 4 visualization, standalone |

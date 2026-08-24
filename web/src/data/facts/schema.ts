@@ -49,6 +49,24 @@ export const PAPERS = {
     stamp: 'arXiv:1810.04805  [cs.CL]  24 May 2019',
     year: 2019,
   },
+  '1406.2661': {
+    arxivId: '1406.2661',
+    title: 'Generative Adversarial Networks',
+    stamp: 'arXiv:1406.2661  [cs.LG]  10 Jun 2014',
+    year: 2014,
+  },
+  '2006.11239': {
+    arxivId: '2006.11239',
+    title: 'Denoising Diffusion Probabilistic Models',
+    stamp: 'arXiv:2006.11239  [cs.LG]  19 Jun 2020',
+    year: 2020,
+  },
+  'alphagozero-2017': {
+    arxivId: 'Nature 550 (2017)',
+    title: 'Mastering the game of Go without human knowledge',
+    stamp: 'Silver et al., Nature 550, 354–359 (2017)',
+    year: 2017,
+  },
 } as const;
 
 export type PaperId = keyof typeof PAPERS;

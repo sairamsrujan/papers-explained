@@ -130,11 +130,11 @@ export const LIBRARY: LibraryEntry[] = [
   e('vae', 'Auto-Encoding Variational Bayes', 2013, 'Kingma & Welling', 'ICLR 2014', ['generative'],
     'Made variational inference scalable, giving generative models a principled latent space to sample from.'),
   e('gan', 'Generative Adversarial Networks', 2014, 'Goodfellow et al.', 'NeurIPS 2014', ['generative'],
-    'A forger and a detector trained against each other until the forgeries look real — generation as a two-player game.'),
+    'A forger and a detector trained against each other until the forgeries look real — generation as a two-player game.', { href: '/paper/gan/' }),
   e('unet', 'U-Net: Convolutional Networks for Biomedical Image Segmentation', 2015, 'Ronneberger, Fischer & Brox', 'MICCAI 2015', ['vision', 'generative'],
     'Encoder–decoder with skip connections, built for microscopy — and later the backbone of diffusion models.'),
   e('ddpm', 'Denoising Diffusion Probabilistic Models', 2020, 'Ho, Jain & Abbeel', 'NeurIPS 2020', ['generative'],
-    'Learn to un-corrupt images step by step, and sampling becomes generation — the idea behind modern image synthesis.'),
+    'Learn to un-corrupt images step by step, and sampling becomes generation — the idea behind modern image synthesis.', { href: '/paper/ddpm/' }),
 
   // --- RL and games --------------------------------------------------------------------
   e('dqn', 'Playing Atari with Deep Reinforcement Learning', 2013, 'Mnih et al.', 'NIPS Deep Learning Workshop 2013', ['rl-games'],
@@ -142,7 +142,7 @@ export const LIBRARY: LibraryEntry[] = [
   e('alphago', 'Mastering the game of Go with deep neural networks and tree search', 2016, 'Silver et al.', 'Nature 529', ['rl-games'],
     'Defeated Lee Sedol 4–1; policy and value networks inside Monte-Carlo tree search cracked a 2,500-year-old game.'),
   e('alphago-zero', 'Mastering the game of Go without human knowledge', 2017, 'Silver et al.', 'Nature 550', ['rl-games'],
-    'Beat its predecessor 100–0 having seen not one human game — tabula rasa self-play was enough, and better.'),
+    'Beat its predecessor 100–0 having seen not one human game — tabula rasa self-play was enough, and better.', { href: '/paper/alphago-zero/' }),
   e('alphazero', 'Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm', 2017, 'Silver et al.', 'arXiv', ['rl-games'],
     'The same self-play recipe generalized: chess and shogi fell in under a day each.'),
   e('ppo', 'Proximal Policy Optimization Algorithms', 2017, 'Schulman et al.', 'arXiv', ['rl-games', 'alignment'],
