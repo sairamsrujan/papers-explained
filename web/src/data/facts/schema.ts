@@ -67,6 +67,24 @@ export const PAPERS = {
     stamp: 'Silver et al., Nature 550, 354–359 (2017)',
     year: 2017,
   },
+  '2203.02155': {
+    arxivId: '2203.02155',
+    title: 'Training language models to follow instructions with human feedback',
+    stamp: 'arXiv:2203.02155  [cs.CL]  4 Mar 2022',
+    year: 2022,
+  },
+  '2103.00020': {
+    arxivId: '2103.00020',
+    title: 'Learning Transferable Visual Models From Natural Language Supervision',
+    stamp: 'arXiv:2103.00020  [cs.CV]  26 Feb 2021',
+    year: 2021,
+  },
+  '2312.00752': {
+    arxivId: '2312.00752',
+    title: 'Mamba: Linear-Time Sequence Modeling with Selective State Spaces',
+    stamp: 'arXiv:2312.00752  [cs.LG]  8 Dec 2023',
+    year: 2023,
+  },
 } as const;
 
 export type PaperId = keyof typeof PAPERS;

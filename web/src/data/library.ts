@@ -172,9 +172,9 @@ export const LIBRARY: LibraryEntry[] = [
   e('vit', 'An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale', 2020, 'Dosovitskiy et al.', 'ICLR 2021', ['vision', 'architecture'],
     'Images cut into patches, fed to a vanilla Transformer — and it won, ending CNN supremacy outright.'),
   e('clip', 'Learning Transferable Visual Models From Natural Language Supervision', 2021, 'Radford et al.', 'ICML 2021', ['vision', 'language'],
-    'Four hundred million image–caption pairs taught one model both sights and words — zero-shot classification by description.'),
+    'Four hundred million image–caption pairs taught one model both sights and words — zero-shot classification by description.', { href: '/paper/clip/' }),
   e('mamba', 'Mamba: Linear-Time Sequence Modeling with Selective State Spaces', 2023, 'Gu & Dao', 'COLM 2024', ['architecture'],
-    'Input-dependent state-space dynamics match transformer quality while scaling linearly with sequence length.'),
+    'Input-dependent state-space dynamics match transformer quality while scaling linearly with sequence length.', { href: '/paper/mamba/' }),
   e('mistral7b', 'Mistral 7B', 2023, 'Jiang et al.', 'arXiv', ['open-models', 'architecture'],
     'Sliding-window attention and rolling buffers made 7B punch far above its weight — Apache licensed.'),
 
@@ -190,7 +190,7 @@ export const LIBRARY: LibraryEntry[] = [
   e('chain-of-thought', 'Chain-of-Thought Prompting Elicits Reasoning in Large Language Models', 2022, 'Wei et al.', 'NeurIPS 2022', ['alignment', 'language'],
     'Ask for intermediate steps and hard problems become solvable — reasoning as something elicited, not engineered.'),
   e('instructgpt', 'Training language models to follow instructions with human feedback', 2022, 'Ouyang et al.', 'NeurIPS 2022', ['alignment'],
-    'Fine-tune on demonstrations, then on human preference comparisons — the RLHF recipe behind every assistant since.'),
+    'Fine-tune on demonstrations, then on human preference comparisons — the RLHF recipe behind every assistant since.', { href: '/paper/instructgpt/' }),
 
   // --- retrieval ---------------------------------------------------------------------------------
   e('rag', 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks', 2020, 'Lewis et al.', 'NeurIPS 2020', ['retrieval', 'language'],

@@ -58,6 +58,9 @@ cd out && python3 -m http.server 3100
 | `/paper/gan` | Scroll-driven walkthrough — the minimax game and its equilibrium |
 | `/paper/ddpm` | Scroll-driven walkthrough — the noise chain, ε-prediction, the U-Net |
 | `/paper/alphago-zero` | Scroll-driven walkthrough — the self-play loop, from blank board to Elo 5,185 |
+| `/paper/instructgpt` | Scroll-driven walkthrough — SFT, reward model, PPO, and the 1.3B-beats-175B result |
+| `/paper/clip` | Scroll-driven walkthrough — the contrastive matrix and zero-shot by captioning |
+| `/paper/mamba` | Scroll-driven walkthrough — selection mechanism, fused scan, vs Transformers 2× size |
 | `/paper/sequence-to-sequence` | Tier 1 — Seq2Seq |
 | `/paper/gnn-rag` | Tier 2 — knowledge-graph QA |
 | `/viz/attention-beams` | The Figure 4 visualization, standalone |

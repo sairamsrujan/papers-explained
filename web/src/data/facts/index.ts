@@ -7,6 +7,9 @@ import { bertFacts } from './bert';
 import { ganFacts } from './gan';
 import { ddpmFacts } from './ddpm';
 import { agzFacts } from './agz';
+import { instructgptFacts } from './instructgpt';
+import { clipFacts } from './clip';
+import { mambaFacts } from './mamba';
 import { type Fact, PAPERS, citationOf, formatValue } from './schema';
 
 export { PAPERS, citationOf, formatValue };
@@ -24,6 +27,9 @@ export const FACTS = {
   ...ganFacts,
   ...ddpmFacts,
   ...agzFacts,
+  ...instructgptFacts,
+  ...clipFacts,
+  ...mambaFacts,
 } as const;
 
 export type FactId = keyof typeof FACTS;
