@@ -124,7 +124,7 @@ export const LIBRARY: LibraryEntry[] = [
 
   // --- language before the LLM era ----------------------------------------------
   e('word2vec', 'Efficient Estimation of Word Representations in Vector Space', 2013, 'Mikolov et al.', 'ICLR 2013', ['language'],
-    'Words as points in space where king − man + woman lands near queen — meaning you can do arithmetic on.'),
+    'Words as points in space where king − man + woman lands near queen — meaning you can do arithmetic on.', { href: '/paper/word2vec/' }),
 
   // --- generative ------------------------------------------------------------------
   e('vae', 'Auto-Encoding Variational Bayes', 2013, 'Kingma & Welling', 'ICLR 2014', ['generative'],
@@ -154,7 +154,7 @@ export const LIBRARY: LibraryEntry[] = [
   e('layernorm', 'Layer Normalization', 2016, 'Ba, Kiros & Hinton', 'arXiv', ['training', 'architecture'],
     'Normalise across features rather than batch members, so it works at inference and in recurrent nets too.'),
   e('scaling-laws', 'Scaling Laws for Neural Language Models', 2020, 'Kaplan et al.', 'arXiv', ['training', 'language'],
-    'Loss falls as a smooth power law in parameters, data and compute — turning “how big?” into arithmetic.'),
+    'Loss falls as a smooth power law in parameters, data and compute — turning “how big?” into arithmetic.', { href: '/paper/scaling-laws/' }),
   e('chinchilla', 'Training Compute-Optimal Large Language Models', 2022, 'Hoffmann et al.', 'NeurIPS 2022', ['training', 'language'],
     'For a fixed compute budget most models were starved of data: tokens should scale roughly with parameters.'),
   e('lora', 'LoRA: Low-Rank Adaptation of Large Language Models', 2021, 'Hu et al.', 'ICLR 2022', ['training', 'open-models'],
@@ -162,7 +162,7 @@ export const LIBRARY: LibraryEntry[] = [
 
   // --- architecture --------------------------------------------------------------------------
   e('moe', 'Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer', 2017, 'Shazeer et al.', 'ICLR 2017', ['architecture', 'training'],
-    'Route each example to a few experts among many — enormous capacity at constant per-token cost.'),
+    'Route each example to a few experts among many — enormous capacity at constant per-token cost.', { href: '/paper/moe/' }),
   e('rope', 'RoFormer: Enhanced Transformer with Rotary Position Embedding', 2021, 'Su et al.', 'Neurocomputing 2024', ['architecture'],
     'Rotate queries and keys by position so relative offsets fall out of dot products — adopted nearly everywhere.'),
   e('flash-attention', 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness', 2022, 'Dao et al.', 'NeurIPS 2022', ['architecture', 'training'],

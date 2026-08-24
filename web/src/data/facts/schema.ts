@@ -85,6 +85,24 @@ export const PAPERS = {
     stamp: 'arXiv:2312.00752  [cs.LG]  8 Dec 2023',
     year: 2023,
   },
+  '1301.3781': {
+    arxivId: '1301.3781',
+    title: 'Efficient Estimation of Word Representations in Vector Space',
+    stamp: 'arXiv:1301.3781  [cs.CL]  16 Jan 2013',
+    year: 2013,
+  },
+  '1701.06538': {
+    arxivId: '1701.06538',
+    title: 'Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer',
+    stamp: 'arXiv:1701.06538  [cs.LG]  22 Jan 2017',
+    year: 2017,
+  },
+  '2001.08361': {
+    arxivId: '2001.08361',
+    title: 'Scaling Laws for Neural Language Models',
+    stamp: 'arXiv:2001.08361  [cs.LG]  23 Jan 2020',
+    year: 2020,
+  },
 } as const;
 
 export type PaperId = keyof typeof PAPERS;

@@ -10,6 +10,9 @@ import { agzFacts } from './agz';
 import { instructgptFacts } from './instructgpt';
 import { clipFacts } from './clip';
 import { mambaFacts } from './mamba';
+import { word2vecFacts } from './word2vec';
+import { moeFacts } from './moe';
+import { scalingLawsFacts } from './scaling-laws';
 import { type Fact, PAPERS, citationOf, formatValue } from './schema';
 
 export { PAPERS, citationOf, formatValue };
@@ -30,6 +33,9 @@ export const FACTS = {
   ...instructgptFacts,
   ...clipFacts,
   ...mambaFacts,
+  ...word2vecFacts,
+  ...moeFacts,
+  ...scalingLawsFacts,
 } as const;
 
 export type FactId = keyof typeof FACTS;

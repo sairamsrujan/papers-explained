@@ -61,6 +61,9 @@ cd out && python3 -m http.server 3100
 | `/paper/instructgpt` | Scroll-driven walkthrough — SFT, reward model, PPO, and the 1.3B-beats-175B result |
 | `/paper/clip` | Scroll-driven walkthrough — the contrastive matrix and zero-shot by captioning |
 | `/paper/mamba` | Scroll-driven walkthrough — selection mechanism, fused scan, vs Transformers 2× size |
+| `/paper/word2vec` | Scroll-driven walkthrough — meaning as geometry, king − man + woman ≈ queen |
+| `/paper/moe` | Scroll-driven walkthrough — the gate, load balancing, 137B sparse parameters |
+| `/paper/scaling-laws` | Scroll-driven walkthrough — power laws in N, D and C, and the playbook they wrote |
 | `/paper/sequence-to-sequence` | Tier 1 — Seq2Seq |
 | `/paper/gnn-rag` | Tier 2 — knowledge-graph QA |
 | `/viz/attention-beams` | The Figure 4 visualization, standalone |
