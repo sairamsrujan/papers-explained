@@ -60,12 +60,18 @@ export function ModelLandscape() {
                 }`}
               >
                 {t.short}{' '}
-                <span className={active ? 'text-paper-000' : 'text-ink-300'}>{count}</span>
+                <span className={active ? 'text-paper-000' : 'text-ink-500'}>{count}</span>
               </button>
             );
           })}
         </div>
       </div>
+
+      <p role="status" className="sr-only">
+        {filter
+          ? `Showing ${shown.length} of ${MODELS.length} models using ${activeTechnique?.name ?? filter}.`
+          : `Showing all ${MODELS.length} models.`}
+      </p>
 
       {activeTechnique ? (
         <div className="border-b-hair border-b-rule-hair bg-paper-100 px-gutter py-5 md:px-8">
@@ -137,7 +143,7 @@ function ModelCard({ model, highlight }: { model: Model; highlight: string | nul
             <dt className="font-mono text-2xs uppercase tracking-label text-ink-500">{label}</dt>
             <dd
               className={`font-mono text-sm tabular-nums ${
-                value ? 'text-ink-900' : 'text-ink-300'
+                value ? 'text-ink-900' : 'text-ink-500'
               }`}
             >
               {value ?? 'not stated'}

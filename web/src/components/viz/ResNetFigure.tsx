@@ -53,7 +53,7 @@ export function ResNetFigure() {
   return (
     <div ref={ref} data-active-step={active} className="grid gap-6 md:grid-cols-scrolly">
       {/* ------------------------------- the sticky figure ------------------ */}
-      <div className="sticky top-6 self-start md:top-10">
+      <div className="self-start md:sticky md:top-10">
         <svg
           viewBox="0 0 640 430"
           className="h-auto w-full"
@@ -188,8 +188,8 @@ export function ResNetFigure() {
                 </g>
               );
             })}
-            <text x="320" y="424" textAnchor="middle" fontSize="12" className="fill-ink-500 font-mono">
-              grey = plain networks · purple = with shortcuts — deeper helps only there
+            <text x="320" y="418" textAnchor="middle" fontSize="12" className="fill-ink-500 font-mono">
+              grey = plain · purple = shortcuts — bars start at 24%, read the labels
             </text>
           </g>
 

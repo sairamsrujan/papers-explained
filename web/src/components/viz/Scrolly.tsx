@@ -47,15 +47,6 @@ export function useChapters(count: number): {
   return { ref, active };
 }
 
-/** The sticky figure column, shared by both animated explainers. */
-export function ScrollyFigure({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="sticky top-6 self-start rounded-sm border-hair border-rule-hair bg-paper-000 p-2 shadow-sm md:top-10">
-      {children}
-    </div>
-  );
-}
-
 /**
  * Visibility for a figure state: fully drawn when its chapter is active,
  * otherwise faded out but still occupying its place in the scene.

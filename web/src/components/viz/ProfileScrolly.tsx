@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import { stateFor, useChapters } from './Scrolly';
 import type { FactId } from '@/data/facts';
 
@@ -14,7 +15,12 @@ import type { FactId } from '@/data/facts';
  * scroll-driven staging, the same sticky figure, the same reserved hue.
  *
  * Bars use inline widths from `frac`, never fabricated scales: the axis is the
- * printed values themselves, shown on every bar.
+ * printed values themselves, shown on every bar — and repeated in a
+ * screen-reader table twin, because bar lengths are not text.
+ *
+ * The figure column is static on phones (it would otherwise pin itself over
+ * the prose it illustrates) and sticky from `md:` up, where the two columns
+ * sit side by side.
  */
 
 export type ProfileVisual =
@@ -43,7 +49,7 @@ export interface PaperProfile {
   sources: string[];
 }
 
-function Visual({ visual }: { visual: ProfileVisual }) {
+function Visual({ visual, caption }: { visual: ProfileVisual; caption: string }) {
   switch (visual.kind) {
     case 'bars':
       return (
@@ -59,12 +65,24 @@ function Visual({ visual }: { visual: ProfileVisual }) {
                   className="h-full rounded-sm transition-all duration-slower ease-standard"
                   style={{
                     width: `${Math.max(0, Math.min(1, item.frac)) * 100}%`,
-                    backgroundColor: item.hl ? 'var(--beam-strong)' : 'var(--bar-plain, #828b95)',
+                    backgroundColor: item.hl ? 'var(--beam-strong)' : 'var(--bar-plain, #5c6672)',
                   }}
                 />
               </div>
             </div>
           ))}
+          {/* Table twin: the values above are lengths, not text. */}
+          <table className="sr-only">
+            <caption>{caption} — values</caption>
+            <tbody>
+              {visual.items.map((item) => (
+                <tr key={item.label}>
+                  <th scope="row">{item.label}</th>
+                  <td>{item.display}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       );
     case 'pipeline':
@@ -73,7 +91,7 @@ function Visual({ visual }: { visual: ProfileVisual }) {
           {visual.stages.map((stage, i) => (
             <div key={stage.label} className="flex min-w-0 flex-1 items-stretch gap-2" role="listitem">
               {i > 0 ? (
-                <span aria-hidden="true" className="self-center font-mono text-sm text-ink-300">
+                <span aria-hidden="true" className="self-center font-mono text-sm text-ink-500">
                   →
                 </span>
               ) : null}
@@ -115,24 +133,41 @@ function Visual({ visual }: { visual: ProfileVisual }) {
 
 export function ProfileScrolly({ chapters }: { chapters: ProfileChapter[] }) {
   const { ref, active } = useChapters(chapters.length);
+  const headingPrefix = useId();
+  const current = chapters[active];
 
   return (
     <div ref={ref} data-active-step={active} className="beam-scope grid gap-6 md:grid-cols-scrolly">
-      <div className="sticky top-6 self-start md:top-10">
+      <div className="self-start md:sticky md:top-10">
         <div
           className="rounded-sm border-hair border-rule-hair bg-paper-000 px-4 py-3"
-          role="img"
-          aria-label="Scroll-linked figure that updates as each chapter is read"
+          role="group"
+          aria-label={
+            current
+              ? `Figure ${active + 1} of ${chapters.length}: ${current.title}`
+              : `Figure 1 of ${chapters.length}`
+          }
         >
-          {chapters.map((chapter, i) =>
-            chapter.visual ? (
-              <div key={i} className={stateFor(active, i)}>
-                {active === i ? <Visual visual={chapter.visual} /> : <div aria-hidden="true" />}
-              </div>
-          ) : null,
-          )}
+          {/*
+            All visuals stay mounted in one grid cell so the plate keeps the
+            tallest chapter's height instead of jumping as you scroll; only the
+            active one is drawn and exposed, the rest are hidden outright.
+          */}
+          <div className="grid">
+            {chapters.map((chapter, i) =>
+              chapter.visual ? (
+                <div
+                  key={i}
+                  className={`col-start-1 row-start-1 ${stateFor(active, i)}`}
+                  aria-hidden={active === i ? undefined : true}
+                >
+                  <Visual visual={chapter.visual} caption={chapter.title} />
+                </div>
+              ) : null,
+            )}
+          </div>
           {chapters.every((c) => !c.visual) ? null : (
-            <p className="border-t-hair border-t-rule-faint pt-2 font-mono text-2xs text-ink-300">
+            <p className="border-t-hair border-t-rule-faint pt-2 font-mono text-2xs text-ink-500">
               figure {active + 1} of {chapters.length}
             </p>
           )}
@@ -144,13 +179,18 @@ export function ProfileScrolly({ chapters }: { chapters: ProfileChapter[] }) {
           <section
             key={i}
             data-chapter={i}
-            aria-label={chapter.title}
+            aria-labelledby={`${headingPrefix}-chapter-${i}`}
             className="border-t-hair border-t-rule-hair py-10 first:border-t-0 first:pt-0"
           >
             <p className="font-mono text-2xs uppercase tracking-label text-ink-500">
               Chapter {i + 1} of {chapters.length}
             </p>
-            <h3 className="mt-3 font-display text-xl text-ink-900">{chapter.title}</h3>
+            <h2
+              id={`${headingPrefix}-chapter-${i}`}
+              className="mt-3 font-display text-xl text-ink-900"
+            >
+              {chapter.title}
+            </h2>
             {chapter.body.map((para, j) => (
               <p key={j} className="mt-3 text-ink-700">
                 {para}

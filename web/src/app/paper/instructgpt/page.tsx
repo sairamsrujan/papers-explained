@@ -44,7 +44,7 @@ export default function InstructgptPage() {
         </dl>
       </Column>
 
-      <section aria-labelledby="rl-walkthrough" className="mt-14">
+      <section aria-labelledby="rl-walkthrough" className="mt-16">
         <h2 id="rl-walkthrough" className="sr-only">
           The workflow, chapter by chapter
         </h2>

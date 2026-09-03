@@ -16,7 +16,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
       { dt: 'Family', factId: 'llama1.range' },
       { dt: 'The upset', factId: 'llama1.beats' },
       { dt: 'Training duration', factId: 'llama1.long' },
-      { dt: 'Data', factId: 'llama1.long' },
     ],
     chapters: [
       {
@@ -78,8 +77,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'The deltas', factId: 'llama2.spec' },
       { dt: 'Alignment', factId: 'llama2.chat' },
-      { dt: 'Family', factId: 'llama2.spec' },
-      { dt: 'Release', factId: 'llama2.chat' },
     ],
     chapters: [
       {
@@ -143,8 +140,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'MMLU 5-shot', factId: 'mistral.mmlu' },
       { dt: 'Attention recipe', factId: 'mistral.swa' },
-      { dt: 'Versus', factId: 'mistral.mmlu' },
-      { dt: 'License', factId: 'mistral.mmlu' },
     ],
     chapters: [
       {
@@ -208,7 +203,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
       { dt: 'The shape', factId: 'mixtral.spec' },
       { dt: 'The standing', factId: 'mixtral.beats' },
       { dt: 'MMLU 5-shot', factId: 'mixtral.mmlu' },
-      { dt: 'License', factId: 'mixtral.beats' },
     ],
     chapters: [
       {
@@ -270,8 +264,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'The scale', factId: 'llama3.spec' },
       { dt: 'Frontier score', factId: 'llama3.mmlu' },
-      { dt: 'Corpus', factId: 'llama3.spec' },
-      { dt: 'Context', factId: 'llama3.spec' },
     ],
     chapters: [
       {
@@ -334,7 +326,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
       { dt: 'The shape', factId: 'v3.spec' },
       { dt: 'The cost', factId: 'v3.cost' },
       { dt: 'MMLU', factId: 'v3.mmlu' },
-      { dt: 'Attention', factId: 'v3.spec' },
     ],
     chapters: [
       {
@@ -397,7 +388,7 @@ export const MODEL_PROFILES: PaperProfile[] = [
       { dt: 'AIME 2024', factId: 'r1.aime' },
       { dt: 'MATH-500', factId: 'r1.math500' },
       { dt: 'How it learned', factId: 'r1.pure' },
-      { dt: 'Distribution', factId: 'r1.pure' },
+      { dt: 'Distribution', factId: 'r1.distill' },
     ],
     chapters: [
       {
@@ -434,7 +425,7 @@ export const MODEL_PROFILES: PaperProfile[] = [
             { label: 'MATH-500', display: '97.3%', frac: 1.0, hl: true },
           ],
         },
-        note: 'Pass@1, Table 3, p.9 — normalised here against each other, not a shared scale.',
+        note: 'Schematic — pass@1 on two different exams, Table 3, p.9. The bars are normalised against each other, not a shared scale, so read the labels, not the lengths.',
       },
       {
         title: 'Reasoning becomes a commodity',
@@ -442,11 +433,12 @@ export const MODEL_PROFILES: PaperProfile[] = [
           'Open weights plus distillation recipes mean any lab can field a reasoning model. The moat moved from “can it think” to “at what cost, latency and reliability” — engineering questions, which is exactly what this site’s models page tracks.',
         ],
         visual: { kind: 'hero', value: '1.5B → 70B', caption: 'distilled students, all openly released' },
+        note: 'The six distilled sizes in Table 6, p.35.',
       },
     ],
     arxivUrl: 'https://arxiv.org/abs/2501.12948',
     arxivLabel: 'arXiv:2501.12948',
-    sources: ['p.2', 'Table 3, p.9'],
+    sources: ['p.2', 'Table 3, p.9', 'Table 6, p.35'],
   },
   {
     slug: 'olmo2',
@@ -460,8 +452,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'Family', factId: 'olmo2.sizes' },
       { dt: 'Post-training', factId: 'olmo2.post' },
-      { dt: 'Openness', factId: 'olmo2.sizes' },
-      { dt: 'Data recipe', factId: 'olmo2.post' },
     ],
     chapters: [
       {
@@ -524,8 +514,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'The ladder', factId: 'gemma3.sizes' },
       { dt: 'Training scale', factId: 'gemma3.train' },
-      { dt: 'Context', factId: 'gemma3.sizes' },
-      { dt: 'Standing', factId: 'gemma3.train' },
     ],
     chapters: [
       {
@@ -583,8 +571,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'Flagship', factId: 'qwen3.spec' },
       { dt: 'The trait', factId: 'qwen3.think' },
-      { dt: 'Corpus', factId: 'qwen3.spec' },
-      { dt: 'Maths', factId: 'qwen3.think' },
     ],
     chapters: [
       {
@@ -639,8 +625,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'The shape', factId: 'glm45.spec' },
       { dt: 'Agent·Reason·Code', factId: 'glm45.arc' },
-      { dt: 'Corpus', factId: 'glm45.spec' },
-      { dt: 'Reasoning', factId: 'glm45.spec' },
     ],
     chapters: [
       {
@@ -704,8 +688,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'The release', factId: 'oss.sizes' },
       { dt: 'Reasoning control', factId: 'oss.cot' },
-      { dt: 'License', factId: 'oss.sizes' },
-      { dt: 'Modality', factId: 'oss.cot' },
     ],
     chapters: [
       {
@@ -762,7 +744,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
       { dt: 'Bar exam', factId: 'gpt4.bar' },
       { dt: 'MMLU 5-shot', factId: 'gpt4.mmlu' },
       { dt: 'HumanEval', factId: 'gpt4.humaneval' },
-      { dt: 'Inputs', factId: 'gpt4.bar' },
     ],
     chapters: [
       {
@@ -819,7 +800,6 @@ export const MODEL_PROFILES: PaperProfile[] = [
       { dt: 'MMLU', factId: 'gemini.mmlu' },
       { dt: 'MMMU', factId: 'gemini.mmmu' },
       { dt: 'The family', factId: 'gemini.family' },
-      { dt: 'Modality', factId: 'gemini.family' },
     ],
     chapters: [
       {

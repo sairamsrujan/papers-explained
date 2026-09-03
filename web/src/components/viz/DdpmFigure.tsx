@@ -32,7 +32,7 @@ export function DdpmFigure() {
 
   return (
     <div ref={ref} data-active-step={active} className="grid gap-6 md:grid-cols-scrolly">
-      <div className="sticky top-6 self-start md:top-10">
+      <div className="self-start md:sticky md:top-10">
         <svg
           viewBox="0 0 640 430"
           className="h-auto w-full"

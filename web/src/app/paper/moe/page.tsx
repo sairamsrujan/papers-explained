@@ -43,7 +43,7 @@ export default function MoePage() {
         </dl>
       </Column>
 
-      <section aria-labelledby="me-walkthrough" className="mt-14">
+      <section aria-labelledby="me-walkthrough" className="mt-16">
         <h2 id="me-walkthrough" className="sr-only">
           The architecture and workflow, chapter by chapter
         </h2>

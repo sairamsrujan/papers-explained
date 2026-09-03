@@ -216,7 +216,14 @@ export const profileModelsFacts = defineFacts({
     value: 'reasoning from RL alone, verified rewards',
     paper: '2501.12948',
     locator: 'p.2',
-    label: 'GRPO with correctness-based rewards — then distilled into small models',
+    label: 'GRPO with correctness-based rewards — no supervised fine-tuning',
+  },
+  'r1.distill': {
+    id: 'r1.distill',
+    value: '1.5B → 70B distilled students',
+    paper: '2501.12948',
+    locator: 'Table 6, p.35',
+    label: 'Distilled reasoning models, all openly released',
   },
 
   // --- OLMo 2 ---

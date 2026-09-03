@@ -34,8 +34,8 @@ export default function Seq2SeqPage() {
           <Term id="bleu">BLEU</Term> points.
         </p>
         <p className="mt-4 text-sm text-ink-500">
-          Dotted-underlined words open a plain-language definition when you tap them. Nothing
-          here assumes you have read a paper before.
+          Words with a dotted underline, like the ones above, open a plain-language definition
+          when you tap them. Nothing here assumes you have read a paper before.
         </p>
       </Column>
 

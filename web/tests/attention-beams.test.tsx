@@ -32,9 +32,12 @@ describe('the sentence', () => {
 
   it('makes “its” the interactive token, as a real button', () => {
     render(<AttentionBeams data={figure4} />);
-    const its = screen.getByRole('button', { name: 'its' });
+    const its = screen.getByRole('button', { name: /source word/i });
     expect(its).toBeInTheDocument();
     expect(its.tagName).toBe('BUTTON');
+    // The visible word alone says nothing about what the button does; the
+    // name must carry the purpose for anyone not seeing the dotted underline.
+    expect(its).toHaveAttribute('aria-pressed');
   });
 
   it('does not make any other token interactive', () => {
@@ -175,7 +178,7 @@ describe('engaging the source word', () => {
     const { container } = render(<AttentionBeams data={figure4} />);
 
     expect(opacityOf(container, '233/255')).toContain('opacity-0');
-    await user.hover(screen.getByRole('button', { name: 'its' }));
+    await user.hover(screen.getByRole('button', { name: /source word/i }));
     expect(opacityOf(container, '233/255')).toContain('opacity-100');
   });
 
@@ -186,7 +189,7 @@ describe('engaging the source word', () => {
     await user.tab(); // radio group
     await user.tab(); // show values
     await user.tab(); // its
-    expect(screen.getByRole('button', { name: 'its' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: /source word/i })).toHaveFocus();
     expect(opacityOf(container, '233/255')).toContain('opacity-100');
   });
 
@@ -196,7 +199,7 @@ describe('engaging the source word', () => {
 
     const law = screen.getAllByText('Law').find((el) => el.tagName === 'SPAN')!;
     expect(law.className).not.toContain('bg-paper-200');
-    await user.hover(screen.getByRole('button', { name: 'its' }));
+    await user.hover(screen.getByRole('button', { name: /source word/i }));
     expect(law.className).toContain('bg-paper-200');
   });
 });
@@ -209,7 +212,7 @@ describe('accessibility structure', () => {
     const img = screen.getByRole('img');
     expect(img.tagName.toLowerCase()).toBe('svg');
     expect(img.querySelector('button')).toBeNull();
-    expect(screen.getByRole('button', { name: 'its' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /source word/i })).toBeInTheDocument();
   });
 });
 

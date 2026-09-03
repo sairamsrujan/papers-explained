@@ -68,7 +68,7 @@ export function PathLengthExplorer() {
                 </div>
                 <div className="h-2 w-full bg-paper-200">
                   <div
-                    className={`h-2 ${isHero ? 'bg-signal-500' : 'bg-ink-300'}`}
+                    className={`h-2 ${isHero ? 'bg-signal-500' : 'bg-ink-500'}`}
                     style={{ width: `${(cost / maxCost) * 100}%` }}
                   />
                 </div>

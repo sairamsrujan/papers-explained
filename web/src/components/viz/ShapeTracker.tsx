@@ -126,7 +126,7 @@ export function ShapeTracker() {
                     : undefined,
                 }}
               >
-                <div className={`h-full w-full ${highlighted ? '' : 'bg-ink-300'}`} />
+                <div className={`h-full w-full ${highlighted ? '' : 'bg-ink-500'}`} />
               </div>
             );
           })}

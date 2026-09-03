@@ -46,7 +46,7 @@ export default function MambaPage() {
         </dl>
       </Column>
 
-      <section aria-labelledby="mb-walkthrough" className="mt-14">
+      <section aria-labelledby="mb-walkthrough" className="mt-16">
         <h2 id="mb-walkthrough" className="sr-only">
           The architecture and workflow, chapter by chapter
         </h2>

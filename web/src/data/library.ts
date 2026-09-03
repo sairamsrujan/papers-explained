@@ -164,7 +164,7 @@ export const LIBRARY: LibraryEntry[] = [
   e('moe', 'Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer', 2017, 'Shazeer et al.', 'ICLR 2017', ['architecture', 'training'],
     'Route each example to a few experts among many — enormous capacity at constant per-token cost.', { href: '/paper/moe/' }),
   e('rope', 'RoFormer: Enhanced Transformer with Rotary Position Embedding', 2021, 'Su et al.', 'Neurocomputing 2024', ['architecture'],
-    'Rotate queries and keys by position so relative offsets fall out of dot products — adopted nearly everywhere.', { href: '/paper/rope/' }),
+    'Rotate queries and keys by position so relative offsets fall out of dot products — length handling without lookup tables.', { href: '/paper/rope/' }),
   e('flash-attention', 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness', 2022, 'Dao et al.', 'NeurIPS 2022', ['architecture', 'training'],
     'Reorder attention’s memory traffic to fit SRAM: the same exact answer, dramatically faster wall clock.', { href: '/paper/flash-attention/' }),
   e('gqa', 'GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints', 2023, 'Ainslie et al.', 'EMNLP 2023', ['architecture'],

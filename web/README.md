@@ -37,7 +37,7 @@ network requests of any kind** — fonts are self-hosted at build time.
 npm install
 npm run dev          # http://localhost:3000
 npm run build        # static export into out/
-npm test             # 250 tests
+npm test             # 270 tests
 npm run typecheck
 ```
 

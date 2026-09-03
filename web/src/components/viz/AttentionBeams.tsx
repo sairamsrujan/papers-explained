@@ -318,6 +318,8 @@ function Sentence({
               key={index}
               type="button"
               data-token-index={index}
+              aria-pressed={engaged}
+              aria-label={`The source word “${token}” — activate to ${engaged ? 'hide' : 'show'} its attention values`}
               onMouseEnter={() => onEngage(true)}
               onMouseLeave={() => onEngage(false)}
               onFocus={() => onEngage(true)}
@@ -342,7 +344,7 @@ function Sentence({
             data-token-index={index}
             className={[
               '-mx-0.5 rounded-sm px-0.5 transition-colors duration-fast ease-standard',
-              isSpecial ? 'font-mono text-sm text-ink-300' : '',
+              isSpecial ? 'font-mono text-sm text-ink-500' : '',
               isLit ? 'font-medium text-ink-900' : 'text-ink-700',
               isLit && engaged ? 'bg-paper-200' : '',
             ]

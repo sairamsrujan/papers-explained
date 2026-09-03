@@ -76,6 +76,13 @@ export const profileFoundationsFacts = defineFacts({
     locator: 'Sections 3.2–3.4, pp.4–7',
     label: 'The mechanism: relative offsets emerge from the dot product itself',
   },
+  'rope.flex': {
+    id: 'rope.flex',
+    value: 'length flexibility · distance decay · linear-attention compatible',
+    paper: '2104.09864',
+    locator: 'Abstract, p.1',
+    label: 'The three properties the abstract claims for RoPE',
+  },
 
   // --- FlashAttention (2205.14135) ---
   'flash.gpt2': {
@@ -197,12 +204,30 @@ export const profileFoundationsFacts = defineFacts({
   },
 
   // --- AlexNet (NeurIPS 2012) ---
+  // The abstract reports TWO different evaluations: the ILSVRC-2010 test
+  // numbers (37.5% top-1, 17.0% top-5) and the ILSVRC-2012 competition entry
+  // (winning 15.3% vs the runner-up's 26.2%). They must never be paired
+  // across years — 17.0% against 26.2% compares different test sets.
   'alexnet.top5': {
     id: 'alexnet.top5',
     value: '17.0%',
     paper: 'alexnet-neurips-2012',
     locator: 'Abstract, p.1',
-    label: 'Top-5 test error, ILSVRC-2012 (top-1: 37.5%)',
+    label: 'Top-5 test error on ILSVRC-2010 (top-1: 37.5%)',
+  },
+  'alexnet.top5.2012': {
+    id: 'alexnet.top5.2012',
+    value: '15.3% vs 26.2%',
+    paper: 'alexnet-neurips-2012',
+    locator: 'Abstract, p.1',
+    label: 'ILSVRC-2012 top-5: the winning entry against the runner-up',
+  },
+  'alexnet.depth': {
+    id: 'alexnet.depth',
+    value: '8 learned layers: 5 conv + 3 FC',
+    paper: 'alexnet-neurips-2012',
+    locator: 'Section 3, p.2',
+    label: 'Network depth — five convolutional, three fully-connected',
   },
   'alexnet.size': {
     id: 'alexnet.size',

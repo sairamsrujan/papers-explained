@@ -126,7 +126,7 @@ export default function HomePage() {
           </p>
         </section>
 
-        <section className="mt-14 max-w-measure">
+        <section className="mt-20 max-w-measure">
           <h2 className="font-display text-2xl text-chalk-000">Behind the figures</h2>
           <ul className="mt-5 flex flex-col gap-4 text-chalk-300">
             <li>

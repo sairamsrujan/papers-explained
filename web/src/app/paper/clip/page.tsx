@@ -46,7 +46,7 @@ export default function ClipPage() {
         </dl>
       </Column>
 
-      <section aria-labelledby="cp-walkthrough" className="mt-14">
+      <section aria-labelledby="cp-walkthrough" className="mt-16">
         <h2 id="cp-walkthrough" className="sr-only">
           The architecture and workflow, chapter by chapter
         </h2>

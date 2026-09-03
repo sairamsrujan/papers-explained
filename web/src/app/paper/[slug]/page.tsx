@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ProfilePage } from '@/components/ProfilePage';
-import { PROFILES, PROFILE_SLUGS, profileBySlug } from '@/data/profiles';
+import { PROFILE_SLUGS, profileBySlug } from '@/data/profiles';
 
 /**
  * One route per profiled paper, all sharing the same rendering path.
@@ -28,5 +28,3 @@ export default function ProfileRoute({ params }: { params: { slug: string } }) {
   if (!profile) notFound();
   return <ProfilePage profile={profile} />;
 }
-
-export { PROFILES };

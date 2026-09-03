@@ -94,7 +94,7 @@ export function HardwareEstimator() {
                 </div>
                 <div className="h-2.5 w-full bg-paper-200">
                   <div
-                    className={`h-2.5 ${gb <= 80 ? 'bg-ink-300' : 'bg-signal-500'}`}
+                    className={`h-2.5 ${gb <= 80 ? 'bg-ink-500' : 'bg-signal-500'}`}
                     style={{ width: `${Math.max(1, (gb / max) * 100)}%` }}
                   />
                 </div>
@@ -126,7 +126,7 @@ export function HardwareEstimator() {
           </p>
         </div>
 
-        <div className="mt-6 max-w-measure">
+        <div className="mt-6 max-w-measure" aria-live="polite">
           <p className="font-mono text-2xs uppercase tracking-label text-ink-500">The arithmetic</p>
           <p className="mt-2 font-mono text-sm text-ink-900">
             total parameters × {bytesPerParam(precision)} bytes × {OVERHEAD} overhead

@@ -181,6 +181,7 @@ const byId = (id: string) => BLOCKS.find((b) => b.id === id)!;
 export function Architecture() {
   const titleId = useId();
   const [selected, setSelected] = useState('enc-self-attn');
+  const [focused, setFocused] = useState<string | null>(null);
   const active = byId(selected);
 
   return (
@@ -360,14 +361,30 @@ export function Architecture() {
                   aria-pressed={isActive}
                   aria-label={block.name}
                   onClick={() => setSelected(block.id)}
+                  onFocus={() => setFocused(block.id)}
+                  onBlur={() => setFocused((f) => (f === block.id ? null : f))}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
                       setSelected(block.id);
                     }
                   }}
-                  className="cursor-pointer focus:outline-none"
+                  className="cursor-pointer"
                 >
+                  {focused === block.id && !isActive ? (
+                    <rect
+                      x={block.x - 5}
+                      y={block.y - 5}
+                      width={block.w + 10}
+                      height={block.h + 10}
+                      rx="5"
+                      fill="none"
+                      className="stroke-signal-500"
+                      strokeWidth="2"
+                      strokeDasharray="4 3"
+                      aria-hidden="true"
+                    />
+                  ) : null}
                   <rect
                     x={block.x}
                     y={block.y}

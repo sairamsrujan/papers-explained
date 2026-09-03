@@ -65,6 +65,7 @@ function layout(): Placed[] {
 export function CitationGraph() {
   const titleId = useId();
   const [selected, setSelected] = useState<string>('transformer');
+  const [focused, setFocused] = useState<string | null>(null);
 
   const placed = useMemo(layout, []);
   const byKey = useMemo(() => new Map(placed.map((p) => [p.key, p])), [placed]);
@@ -177,6 +178,8 @@ export function CitationGraph() {
                 aria-pressed={isSelected}
                 aria-label={`${node.title}, ${node.year}, cited by ${citationCount(node.key)} papers here`}
                 onClick={() => setSelected(node.key)}
+                onFocus={() => setFocused(node.key)}
+                onBlur={() => setFocused((f) => (f === node.key ? null : f))}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
@@ -194,6 +197,23 @@ export function CitationGraph() {
                   the mark, which is the usual answer for small graph nodes.
                 */}
                 <circle cx={node.x} cy={node.y} r={33} fill="transparent" />
+                {/*
+                  A drawn focus ring. The global :focus-visible outline does not
+                  render reliably on SVG groups, so keyboard position gets its
+                  own dashed circle in the system's focus colour.
+                */}
+                {focused === node.key ? (
+                  <circle
+                    cx={node.x}
+                    cy={node.y}
+                    r={node.r + 7}
+                    fill="none"
+                    className="stroke-signal-500"
+                    strokeWidth="2"
+                    strokeDasharray="4 3"
+                    aria-hidden="true"
+                  />
+                ) : null}
                 <circle
                   cx={node.x}
                   cy={node.y}
@@ -243,7 +263,7 @@ export function CitationGraph() {
         </ul>
       </div>
 
-      <div className="border-t-hair border-t-rule-hair bg-paper-100 px-gutter py-6 md:px-8">
+      <div aria-live="polite" className="border-t-hair border-t-rule-hair bg-paper-100 px-gutter py-6 md:px-8">
         <p className="font-mono text-2xs uppercase tracking-label text-ink-500">
           {active.year} · {active.role === 'explained' ? 'explained here' : active.role}
         </p>
@@ -268,7 +288,7 @@ export function CitationGraph() {
                     {edge.refNumber ? (
                       <span className="font-mono text-ink-900">[{edge.refNumber}]</span>
                     ) : (
-                      <span className="font-mono text-ink-300">—</span>
+                      <span className="font-mono text-ink-500">—</span>
                     )}{' '}
                     {nodeFor(edge.to)?.title}
                   </button>
@@ -292,7 +312,7 @@ export function CitationGraph() {
                     <span className="font-mono text-ink-500">{nodeFor(edge.from)?.year}</span>{' '}
                     {nodeFor(edge.from)?.title}
                     {edge.refNumber ? (
-                      <span className="font-mono text-ink-300"> as [{edge.refNumber}]</span>
+                      <span className="font-mono text-ink-500"> as [{edge.refNumber}]</span>
                     ) : null}
                   </button>
                 </li>

@@ -35,7 +35,7 @@ export function ProfilePage({ profile }: { profile: PaperProfile }) {
         </dl>
       </Column>
 
-      <section aria-label="The paper, chapter by chapter" className="mt-14">
+      <section aria-label="The paper, chapter by chapter" className="mt-16">
         <div className="rounded-sm border-hair border-rule-hair bg-paper-100 p-3 md:p-5">
           <ProfileScrolly chapters={profile.chapters} />
         </div>

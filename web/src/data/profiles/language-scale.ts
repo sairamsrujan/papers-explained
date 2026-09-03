@@ -80,7 +80,6 @@ export const LANGUAGE_PROFILES: PaperProfile[] = [
       { dt: 'Largest model', factId: 'gpt2.size' },
       { dt: 'Zero-shot LM', factId: 'gpt2.zero7of8' },
       { dt: 'CoQA, zero-shot', factId: 'gpt2.coqa' },
-      { dt: 'Corpus', factId: 'gpt2.coqa' },
     ],
     chapters: [
       {
@@ -194,7 +193,6 @@ export const LANGUAGE_PROFILES: PaperProfile[] = [
       { dt: 'Two variants', factId: 'rag.two' },
       { dt: 'Open QA verdict', factId: 'rag.sota' },
       { dt: 'Fact checking', factId: 'rag.fever' },
-      { dt: 'Components', factId: 'rag.fever' },
     ],
     chapters: [
       {
@@ -258,7 +256,6 @@ export const LANGUAGE_PROFILES: PaperProfile[] = [
       { dt: 'The recipe', factId: 'cot.eight' },
       { dt: 'The upset', factId: 'cot.beats' },
       { dt: 'The threshold', factId: 'cot.emerges' },
-      { dt: 'Across tasks', factId: 'cot.emerges' },
     ],
     chapters: [
       {
@@ -322,7 +319,6 @@ export const LANGUAGE_PROFILES: PaperProfile[] = [
       { dt: 'The point', factId: 'chinchilla.spec' },
       { dt: 'The victims', factId: 'chinchilla.beats' },
       { dt: 'MMLU 5-shot', factId: 'chinchilla.mmlu' },
-      { dt: 'Bonus', factId: 'chinchilla.spec' },
     ],
     chapters: [
       {
@@ -333,11 +329,11 @@ export const LANGUAGE_PROFILES: PaperProfile[] = [
         visual: {
           kind: 'bars',
           items: [
-            { label: 'Gopher tokens/param', display: '~1×', frac: 0.2 },
+            { label: 'Gopher tokens/param', display: '~1×', frac: 0.05 },
             { label: 'Chinchilla tokens/param', display: '~20×', frac: 1.0, hl: true },
           ],
         },
-        note: 'Proportions from the paper’s fitted ratios; 1.4T tokens on 70B parameters.',
+        note: 'Tokens per parameter: ≈1.07 for Gopher (300B tokens on 280B parameters) against 20 for Chinchilla (1.4T on 70B). Bar widths follow that ratio.',
       },
       {
         title: 'Prediction, then demolition',
@@ -387,7 +383,6 @@ export const LANGUAGE_PROFILES: PaperProfile[] = [
       { dt: 'The gains', factId: 'grpo.math' },
       { dt: 'The trick', factId: 'grpo.nocritic' },
       { dt: 'The base', factId: 'grpo.base' },
-      { dt: 'Descendant', factId: 'grpo.nocritic' },
     ],
     chapters: [
       {
@@ -457,8 +452,6 @@ export const LANGUAGE_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'At publication', factId: 'imagenet.then' },
       { dt: 'The ambition', factId: 'imagenet.goal' },
-      { dt: 'Backbone', factId: 'imagenet.goal' },
-      { dt: 'Consequence', factId: 'imagenet.then' },
     ],
     chapters: [
       {

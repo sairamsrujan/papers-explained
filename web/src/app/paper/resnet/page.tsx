@@ -73,7 +73,7 @@ export default function ResNetPage() {
         </dl>
       </Column>
 
-      <section aria-labelledby="rn-walkthrough" className="mt-14">
+      <section aria-labelledby="rn-walkthrough" className="mt-16">
         <h2 id="rn-walkthrough" className="sr-only">
           The architecture and workflow, chapter by chapter
         </h2>

@@ -185,7 +185,7 @@ export function RetrievalPipeline() {
                   cy={py(node.y)}
                   r={node.kind === 'question' ? 9 : 7}
                   fill={marked ? 'var(--beam-strong)' : 'currentColor'}
-                  className={marked ? undefined : node.kind === 'question' ? 'text-ink-900' : 'text-ink-300'}
+                  className={marked ? undefined : node.kind === 'question' ? 'text-ink-900' : 'text-ink-500'}
                   stroke="currentColor"
                   strokeWidth="2"
                 />

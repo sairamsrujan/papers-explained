@@ -77,7 +77,7 @@ export default function BertPage() {
         </dl>
       </Column>
 
-      <section aria-labelledby="bt-walkthrough" className="mt-14">
+      <section aria-labelledby="bt-walkthrough" className="mt-16">
         <h2 id="bt-walkthrough" className="sr-only">
           The architecture and workflow, chapter by chapter
         </h2>

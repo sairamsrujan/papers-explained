@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   // (https://sairamsrujan.github.io/papers-explained/), so every route and
   // asset is prefixed. Local dev runs under the same prefix.
   basePath: '/papers-explained',
+  // framer-motion is imported as a barrel in two visualizations; rewrite to
+  // per-module imports so the rest of the package never ships.
+  experimental: {
+    optimizePackageImports: ['framer-motion'],
+  },
 };
 
 export default nextConfig;

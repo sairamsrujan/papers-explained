@@ -119,7 +119,7 @@ function KimiSpecs() {
             <dd className="font-mono text-sm tabular-nums text-chalk-000">
               {formatValue(FACTS[id])}
             </dd>
-            <p className="font-mono text-2xs uppercase tracking-label text-chalk-500">{caption}</p>
+            <dd className="font-mono text-2xs uppercase tracking-label text-chalk-500">{caption}</dd>
           </div>
         ))}
       </dl>

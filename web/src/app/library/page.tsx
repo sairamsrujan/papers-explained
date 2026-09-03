@@ -6,7 +6,7 @@ import { SHELF, SHELF_YEARS, THREAD_LABEL, THREAD_WHY, THREADS } from '@/data/li
 export const metadata: Metadata = {
   title: 'The Library',
   description:
-    'Fifty-five papers on disk — every one checksummed, drawn as spines in publication order, filterable by the threads they belong to.',
+    'Fifty-five papers on disk — the fifty-one fetched ones checksummed, drawn as spines in publication order, filterable by the threads they belong to.',
 };
 
 export default function LibraryPage() {
@@ -33,7 +33,8 @@ export default function LibraryPage() {
         <p className="mt-4 text-ink-700">
           Filter by thread to watch one line of the story run forward: attention in 2014 becomes
           the Transformer in 2017 becomes the open-weight giants of 2026. The one-sentence
-          summaries are editorial; the page counts and checksums behind them are measured.
+          summaries are editorial; the page counts behind them are measured, and every
+          fetched PDF carries its recorded checksum.
         </p>
       </Column>
 

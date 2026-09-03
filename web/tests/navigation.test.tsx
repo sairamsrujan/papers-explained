@@ -1,16 +1,23 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within, fireEvent } from '@testing-library/react';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { SiteNav } from '@/components/SiteNav';
+import { SiteNav, NAV_LINKS } from '@/components/SiteNav';
 import { PROFILE_SLUGS } from '@/data/profiles';
+import { SHELF } from '@/data/library';
+import { INDEX } from '@/lib/search';
 import { Lineage, LINEAGE } from '@/components/viz/Lineage';
 import { FACTS } from '@/data/facts';
 
 const ROOT = process.cwd();
 
+// The nav under test reads the current path for aria-current and offers a
+// client-side search with router navigation, so both hooks are mocked.
+let mockPath = '/library/';
+const mockPush = vi.fn();
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/paper/gnn-rag/',
+  usePathname: () => mockPath,
+  useRouter: () => ({ push: mockPush }),
 }));
 
 function walk(dir: string): string[] {
@@ -30,46 +37,100 @@ const routes = walk(join(ROOT, 'src', 'app'))
 for (const slug of PROFILE_SLUGS) routes.push(`/paper/${slug}`);
 routes.sort();
 
+/** Hrefs rendered while the mobile menu is closed: brand + desktop sections. */
+function closedMenuHrefs(): string[] {
+  render(<SiteNav />);
+  const nav = screen.getByRole('navigation', { name: /papers/i });
+  return within(nav)
+    .getAllByRole('link')
+    .map((a) => (a.getAttribute('href') ?? '').replace(/\/$/, '') || '/');
+}
+
 describe('site navigation', () => {
   /**
-   * Before this existed, a reader who landed on a paper page had no way to reach
-   * the home page or any other paper — the only internal links on the whole site
-   * pointed outward from `/`. Every page needs a way back.
+   * Deliberately redesigned: the old running head carried eight links plus
+   * search in one wrapping row — three to four wrapped rows on a phone. The
+   * top level is now five sections plus search; papers live under the Library
+   * (see the reachability test below), so nothing is orphaned by the shorter
+   * list.
    */
-  it('reaches home and every paper from anywhere', () => {
-    render(<SiteNav />);
-    const nav = screen.getByRole('navigation', { name: /papers/i });
-
-    // next/link normalises the trailing slash out of the rendered href; the
-    // static export adds it back via `trailingSlash: true`. Compare normalised.
-    const hrefs = within(nav)
-      .getAllByRole('link')
-      .map((a) => (a.getAttribute('href') ?? '').replace(/\/$/, '') || '/');
-
-    expect(hrefs).toContain('/');
-    expect(hrefs).toContain('/paper/sequence-to-sequence');
-    expect(hrefs).toContain('/paper/attention-is-all-you-need');
-    expect(hrefs).toContain('/paper/gnn-rag');
-    expect(hrefs).toContain('/provenance');
+  it('offers five sections plus search — and nothing else — at the top level', () => {
+    expect(NAV_LINKS.map((l) => l.label)).toEqual([
+      'Library',
+      'Models',
+      'Citations',
+      'Glossary',
+      'Sources',
+    ]);
+    expect(closedMenuHrefs()).toEqual([
+      '/',
+      '/library',
+      '/models',
+      '/citations',
+      '/glossary',
+      '/provenance',
+    ]);
   });
 
   it('points only at routes that exist', () => {
-    render(<SiteNav />);
-    const hrefs = within(screen.getByRole('navigation', { name: /papers/i }))
-      .getAllByRole('link')
-      .map((a) => (a.getAttribute('href') ?? '').replace(/\/$/, '') || '/');
-
-    for (const href of hrefs) expect(routes).toContain(href);
+    for (const href of closedMenuHrefs()) expect(routes).toContain(href);
   });
 
   it('marks the current page for assistive technology', () => {
+    mockPath = '/library/';
     render(<SiteNav />);
     const current = screen
       .getAllByRole('link')
       .filter((a) => a.getAttribute('aria-current') === 'page');
 
     expect(current).toHaveLength(1);
-    expect((current[0]!.getAttribute('href') ?? '').replace(/\/$/, '')).toBe('/paper/gnn-rag');
+    expect((current[0]!.getAttribute('href') ?? '').replace(/\/$/, '')).toBe('/library');
+  });
+
+  /**
+   * Papers left the top level on purpose. Each one must still be reachable
+   * from anywhere via the Library shelf and via search — both render from
+   * here (search) or one tap away (Library). Kimi K3 is the deliberate
+   * exception: a card with no page, enforced in site.test.ts.
+   */
+  it('keeps every paper reachable through the Library and search', () => {
+    const shelfHrefs = new Set(
+      SHELF.filter((p) => p.href).map((p) => p.href!.replace(/\/$/, '')),
+    );
+    const searchHrefs = new Set(
+      INDEX.filter((e) => e.kind === 'page').map((e) => e.href.replace(/\/$/, '')),
+    );
+    const walkthroughs = [
+      '/paper/sequence-to-sequence',
+      '/paper/attention-is-all-you-need',
+      '/paper/gnn-rag',
+    ];
+    for (const slug of [...PROFILE_SLUGS.map((s) => `/paper/${s}`), ...walkthroughs]) {
+      expect(shelfHrefs, `${slug} reachable from the Library`).toContain(slug);
+      expect(searchHrefs, `${slug} reachable from search`).toContain(slug);
+    }
+  });
+
+  it('opens the sections menu on narrow screens, and closes it again', () => {
+    mockPath = '/models/';
+    render(<SiteNav />);
+    const nav = screen.getByRole('navigation', { name: /papers/i });
+    const menuButton = within(nav).getByRole('button', { name: /menu/i });
+
+    // Closed: five desktop links only, button collapsed.
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    expect(within(nav).getAllByRole('link')).toHaveLength(6);
+
+    fireEvent.click(menuButton);
+    expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    const menu = within(nav).getByRole('list', { name: /sections/i });
+    expect(within(menu).getAllByRole('link')).toHaveLength(5);
+    // Focus moves into the menu so keyboard users land on the sections.
+    expect(within(menu).getAllByRole('link')[0]).toHaveFocus();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    expect(within(nav).queryByRole('list', { name: /sections/i })).toBeNull();
   });
 
   it('offers a skip link ahead of the navigation', () => {

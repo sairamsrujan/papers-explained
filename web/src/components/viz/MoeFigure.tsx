@@ -15,7 +15,7 @@ export function MoeFigure() {
 
   return (
     <div ref={ref} data-active-step={active} className="grid gap-6 md:grid-cols-scrolly">
-      <div className="sticky top-6 self-start md:top-10">
+      <div className="self-start md:sticky md:top-10">
         <svg
           viewBox="0 0 640 430"
           className="h-auto w-full"
@@ -33,9 +33,9 @@ export function MoeFigure() {
             <text x="90" y="360" fontSize="11.5" className="fill-ink-500 font-mono">compute ↑ at the same rate</text>
             {[80, 150, 220].map((y, i) => (
               <g key={i}>
-                <rect x={100 + i * 56} y={y} width="36" height={330 - y} rx="2" className="fill-ink-300 opacity-70" />
+                <rect x={100 + i * 56} y={y} width="36" height={330 - y} rx="2" className="fill-ink-500" />
                 <rect x={104 + i * 56} y={y} width="28" height={(330 - y) * 0.35} rx="2" className="fill-paper-000" />
-                <text x={118 + i * 56} y={352} textAnchor="middle" fontSize="10" className="fill-ink-300 font-mono">
+                <text x={118 + i * 56} y={352} textAnchor="middle" fontSize="10" className="fill-ink-500 font-mono">
                   {['1B', '10B', '100B'][i]}
                 </text>
               </g>

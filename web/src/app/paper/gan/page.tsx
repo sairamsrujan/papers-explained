@@ -71,7 +71,7 @@ export default function GanPage() {
         </dl>
       </Column>
 
-      <section aria-labelledby="gn-walkthrough" className="mt-14">
+      <section aria-labelledby="gn-walkthrough" className="mt-16">
         <h2 id="gn-walkthrough" className="sr-only">
           The architecture and workflow, chapter by chapter
         </h2>

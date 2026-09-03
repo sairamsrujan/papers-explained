@@ -16,7 +16,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
       { dt: 'En→Fr BLEU', factId: 'bahdanau.bleu.enfr' },
       { dt: 'Encoder width', factId: 'bahdanau.hidden' },
       { dt: 'Decoder reads', factId: 'bahdanau.context' },
-      { dt: 'Versus baseline', factId: 'bahdanau.bleu.enfr' },
     ],
     chapters: [
       {
@@ -89,7 +88,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
       { dt: 'The claim', factId: 'layernorm.stabilizes' },
       { dt: 'No dependence on', factId: 'layernorm.batchfree' },
       { dt: 'Tested across', factId: 'layernorm.tests' },
-      { dt: 'Lives in every', factId: 'layernorm.tests' },
     ],
     chapters: [
       {
@@ -154,16 +152,16 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
     slug: 'rope',
     title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding',
     venue: 'Su et al. · Neurocomputing 2024 (arXiv 2021)',
-    description: 'Rotate queries and keys by absolute angle so relative offsets fall out of the dot product — now in nearly every open model.',
+    description: 'Rotate queries and keys by absolute angle so relative offsets fall out of the dot product — length handling without lookup tables.',
     lede: [
       'Absolute position embeddings tell a model where a token sits; relative ones tell it how far apart two tokens are. Rotary position embedding gets both at once: multiply each query and key by a rotation matrix keyed to its position, and the attention score becomes a pure function of relative distance — with long-range decay baked in.',
-      'It decays gracefully to long sequences where learned absolute embeddings simply stop. This site’s open-weight landscape — LLaMA, Qwen, Mixtral — runs on it almost everywhere.',
+      'It degrades on long sequences by degrees rather than by cliff: sequence-length flexibility with decaying inter-token dependency, two of the three properties the abstract claims outright.',
     ],
     stats: [
       { dt: 'WMT14 En→De', factId: 'rope.end' },
       { dt: 'GLUE verdict', factId: 'rope.glue' },
       { dt: 'The mechanism', factId: 'rope.idea' },
-      { dt: 'Runs on', factId: 'rope.idea' },
+      { dt: 'Claimed properties', factId: 'rope.flex' },
     ],
     chapters: [
       {
@@ -197,7 +195,7 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
         visual: {
           kind: 'bars',
           items: [
-            { label: 'Transformer baseline WMT14', display: '27.3', frac: 0.986 },
+            { label: 'Transformer baseline WMT14', display: '27.3', frac: 0.993 },
             { label: 'RoFormer WMT14', display: '27.5', frac: 1.0, hl: true },
           ],
         },
@@ -229,7 +227,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
       { dt: 'GPT-2 training', factId: 'flash.gpt2' },
       { dt: 'BERT-large training', factId: 'flash.bert' },
       { dt: 'The move', factId: 'flash.io' },
-      { dt: 'Enabled', factId: 'flash.gpt2' },
     ],
     chapters: [
       {
@@ -300,7 +297,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
       { dt: 'The promise', factId: 'gqa.parity' },
       { dt: 'Upgrade cost', factId: 'gqa.recipe' },
       { dt: 'Tested on', factId: 'gqa.tests' },
-      { dt: 'Adopted by', factId: 'gqa.recipe' },
     ],
     chapters: [
       {
@@ -365,7 +361,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
       { dt: 'TL;DR win rate', factId: 'dpo.tldr' },
       { dt: 'The derivation', factId: 'dpo.closed' },
       { dt: 'Evaluated on', factId: 'dpo.tasks' },
-      { dt: 'Models up to', factId: 'dpo.tasks' },
     ],
     chapters: [
       {
@@ -428,7 +423,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
       { dt: 'Defaults', factId: 'adam.defaults' },
       { dt: 'Theory', factId: 'adam.regret' },
       { dt: 'Tested on', factId: 'adam.tests' },
-      { dt: 'Since', factId: 'adam.defaults' },
     ],
     chapters: [
       {
@@ -492,7 +486,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
       { dt: 'The trick', factId: 'vae.trick' },
       { dt: 'The objective', factId: 'vae.objective' },
       { dt: 'Demonstrated on', factId: 'vae.tests' },
-      { dt: 'Descendant of', factId: 'vae.objective' },
     ],
     chapters: [
       {
@@ -550,29 +543,29 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
     venue: 'Krizhevsky, Sutskever & Hinton · NeurIPS 2012',
     description: 'GPUs, ReLUs, dropout — the 2012 result that ended the neural-network winter in a single competition.',
     lede: [
-      'A deep convolutional network trained on two GPUs cut ImageNet’s error nearly in half overnight — top-5 error 17.0% against the previous 26.2%. The recipe was not subtle: more data (with augmentation), more compute (never trained on CPUs before), and three engineering choices that became standard overnight.',
+      'A deep convolutional network trained on two GPUs won ILSVRC-2012 outright — top-5 error 15.3% against the runner-up’s 26.2%. The recipe was not subtle: more data (with augmentation), more compute (never trained on CPUs before), and three engineering choices that became standard overnight.',
       'ReLU nonlinearity, dropout regularisation, overlapping pooling — each a small fixture, together a phase change for the field.',
     ],
     stats: [
-      { dt: 'ILSVRC-2012 top-5', factId: 'alexnet.top5' },
+      { dt: 'ILSVRC-2012 top-5', factId: 'alexnet.top5.2012' },
       { dt: 'Network scale', factId: 'alexnet.size' },
       { dt: 'ReLU speedup', factId: 'alexnet.relu' },
-      { dt: 'Architecture', factId: 'alexnet.size' },
+      { dt: 'Architecture', factId: 'alexnet.depth' },
     ],
     chapters: [
       {
         title: 'The margin that ended a debate',
         body: [
-          'Second place reached 26.2% top-5 error; AlexNet reached 17.0. A gap that size, on the year’s hardest benchmark, does not invite refinement of the old approach — it ends the argument about whether deep networks were worth the trouble.',
+          'The runner-up reached 26.2% top-5 error; AlexNet reached 15.3. A gap that size, on the year’s hardest benchmark, does not invite refinement of the old approach — it ends the argument about whether deep networks were worth the trouble.',
         ],
         visual: {
           kind: 'bars',
           items: [
-            { label: 'previous best', display: '26.2%', frac: 1.0 },
-            { label: 'AlexNet', display: '17.0%', frac: 0.65, hl: true },
+            { label: 'runner-up entry', display: '26.2%', frac: 1.0 },
+            { label: 'AlexNet', display: '15.3%', frac: 0.58, hl: true },
           ],
         },
-        note: 'Test errors, abstract of the paper.',
+        note: 'ILSVRC-2012 top-5 test errors, Abstract, p.1. (The paper’s ILSVRC-2010 test numbers were 37.5% top-1, 17.0% top-5 — a different test set.)',
       },
       {
         title: 'Three fixtures, one furnace',
@@ -606,7 +599,7 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
     ],
     arxivUrl: 'https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract-Conference.html',
     arxivLabel: 'NeurIPS 2012',
-    sources: ['Abstract, p.1', 'p.1', 'Section 3.1, p.3'],
+    sources: ['Abstract, p.1', 'Section 3, p.2', 'Section 3.1, p.3'],
   },
   {
     slug: 'batchnorm',
@@ -621,7 +614,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
       { dt: 'Speedup', factId: 'batchnorm.speed' },
       { dt: 'ImageNet top-5', factId: 'batchnorm.error' },
       { dt: 'The enemy', factId: 'batchnorm.covariate' },
-      { dt: 'Mechanism', factId: 'batchnorm.covariate' },
     ],
     chapters: [
       {
@@ -692,7 +684,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
       { dt: 'Depth', factId: 'unet.layers' },
       { dt: 'Trophies', factId: 'unet.wins' },
       { dt: 'Large images', factId: 'unet.tile' },
-      { dt: 'Data trick', factId: 'unet.tile' },
     ],
     chapters: [
       {
@@ -757,7 +748,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
       { dt: 'Tokenisation', factId: 'vit.patch' },
       { dt: 'ImageNet top-1', factId: 'vit.imagenet' },
       { dt: 'Scale ladder', factId: 'vit.scale' },
-      { dt: 'Data scale', factId: 'vit.scale' },
     ],
     chapters: [
       {
@@ -821,8 +811,6 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'The compression', factId: 'lora.shrink' },
       { dt: 'The rule', factId: 'lora.freeze' },
-      { dt: 'Quality', factId: 'lora.freeze' },
-      { dt: 'Adapters', factId: 'lora.freeze' },
     ],
     chapters: [
       {
@@ -858,7 +846,7 @@ export const FOUNDATION_PROFILES: PaperProfile[] = [
             { label: 'LoRA params (r=4)', display: '≈17.5M', frac: 0.08, hl: true },
           ],
         },
-        note: 'Proportions from the abstract’s 10,000× figure — log-scale reality, linear picture.',
+        note: 'Schematic — linear bars for a 10,000× ratio would render the second bar invisible; proportions compress a log-scale reality into a readable picture. From the abstract’s 10,000× figure.',
       },
       {
         title: 'Adapters as files',

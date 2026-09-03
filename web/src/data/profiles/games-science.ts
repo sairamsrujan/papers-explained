@@ -16,7 +16,6 @@ export const GAMES_PROFILES: PaperProfile[] = [
       { dt: 'Scope', factId: 'dqn.games' },
       { dt: 'Scoreboard', factId: 'dqn.scores' },
       { dt: 'Stabiliser', factId: 'dqn.replay' },
-      { dt: 'Input', factId: 'dqn.scores' },
     ],
     chapters: [
       {
@@ -82,7 +81,6 @@ export const GAMES_PROFILES: PaperProfile[] = [
       { dt: 'The objective', factId: 'ppo.clip' },
       { dt: 'Benchmarks', factId: 'ppo.bench' },
       { dt: 'Versus', factId: 'ppo.why' },
-      { dt: 'Used for', factId: 'ppo.why' },
     ],
     chapters: [
       {
@@ -139,7 +137,6 @@ export const GAMES_PROFILES: PaperProfile[] = [
       { dt: 'Versus programs', factId: 'alphago.rate' },
       { dt: 'Move prediction', factId: 'alphago.sl' },
       { dt: 'The pipeline', factId: 'alphago.pipeline' },
-      { dt: 'Match vs Fan Hui', factId: 'alphago.rate' },
     ],
     chapters: [
       {
@@ -209,8 +206,6 @@ export const GAMES_PROFILES: PaperProfile[] = [
     stats: [
       { dt: 'The claim', factId: 'alphazero.day' },
       { dt: 'Training budget', factId: 'alphazero.steps' },
-      { dt: 'Knowledge used', factId: 'alphazero.day' },
-      { dt: 'Method', factId: 'alphazero.steps' },
     ],
     chapters: [
       {
@@ -267,7 +262,6 @@ export const GAMES_PROFILES: PaperProfile[] = [
       { dt: 'CASP14 verdict', factId: 'alphafold.casp' },
       { dt: 'Median backbone error', factId: 'alphafold.rmsd' },
       { dt: 'Core attention', factId: 'alphafold.ipa' },
-      { dt: 'Loss', factId: 'alphafold.ipa' },
     ],
     chapters: [
       {

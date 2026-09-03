@@ -76,7 +76,7 @@ export default function DdpmPage() {
         </dl>
       </Column>
 
-      <section aria-labelledby="df-walkthrough" className="mt-14">
+      <section aria-labelledby="df-walkthrough" className="mt-16">
         <h2 id="df-walkthrough" className="sr-only">
           The architecture and workflow, chapter by chapter
         </h2>

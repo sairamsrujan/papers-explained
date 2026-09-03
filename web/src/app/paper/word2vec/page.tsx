@@ -42,7 +42,7 @@ export default function Word2vecPage() {
         </dl>
       </Column>
 
-      <section aria-labelledby="wv-walkthrough" className="mt-14">
+      <section aria-labelledby="wv-walkthrough" className="mt-16">
         <h2 id="wv-walkthrough" className="sr-only">
           The architecture and workflow, chapter by chapter
         </h2>

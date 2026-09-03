@@ -31,6 +31,10 @@ export default function GnnRagPage() {
           answer is unfashionable — for finding evidence in a graph, don&rsquo;t use the language
           model at all.
         </p>
+        <p className="mt-4 text-sm text-ink-500">
+          Words with a dotted underline open a plain-language definition when you tap them.
+          Nothing here assumes you have read a paper before.
+        </p>
       </Column>
 
       <Section title="The problem with asking the model to search">

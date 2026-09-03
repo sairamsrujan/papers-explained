@@ -21,12 +21,12 @@ export function Walkthrough({ steps }: { steps: readonly Step[] }) {
         >
           <span
             aria-hidden="true"
-            className="pt-0.5 font-mono text-sm tabular-nums text-ink-300"
+            className="pt-0.5 font-mono text-sm tabular-nums text-ink-500"
           >
             {String(i + 1).padStart(2, '0')}
           </span>
           <div>
-            <h3 className="font-display text-lg text-ink-900">
+            <h3 className="font-display text-xl text-ink-900">
               <span className="sr-only">Step {i + 1}. </span>
               {step.title}
             </h3>

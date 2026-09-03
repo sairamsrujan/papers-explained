@@ -112,7 +112,7 @@ export function AttentionMechanism() {
                 >
                   <span className={active ? 'text-paper-000' : 'text-ink-500'}>{i + 1}</span>
                   {s.title}
-                  <span className={active ? 'text-paper-000' : 'text-ink-300'}>{s.tex}</span>
+                  <span className={active ? 'text-paper-000' : 'text-ink-500'}>{s.tex}</span>
                 </button>
               </li>
             );

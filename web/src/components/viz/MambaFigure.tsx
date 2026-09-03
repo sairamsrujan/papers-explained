@@ -15,7 +15,7 @@ export function MambaFigure() {
 
   return (
     <div ref={ref} data-active-step={active} className="grid gap-6 md:grid-cols-scrolly">
-      <div className="sticky top-6 self-start md:top-10">
+      <div className="self-start md:sticky md:top-10">
         <svg
           viewBox="0 0 640 430"
           className="h-auto w-full"
@@ -201,6 +201,9 @@ export function MambaFigure() {
                 <text x={row.w + 86} y={122 + i * 66} fontSize="11.5" className="fill-ink-700 font-mono">{row.val}</text>
               </g>
             ))}
+            <text x="70" y="292" fontSize="10.5" className="fill-ink-500 font-mono">
+              schematic — bar lengths rank the outcomes, they measure nothing
+            </text>
 
             <rect x="70" y="300" width="500" height="52" rx="3" className="fill-paper-000 stroke-rule-hair" />
             <text x="320" y="322" textAnchor="middle" fontSize="12.5" className="fill-ink-900 font-mono">

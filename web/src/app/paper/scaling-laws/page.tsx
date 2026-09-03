@@ -43,7 +43,7 @@ export default function ScalingLawsPage() {
         </dl>
       </Column>
 
-      <section aria-labelledby="sl-walkthrough" className="mt-14">
+      <section aria-labelledby="sl-walkthrough" className="mt-16">
         <h2 id="sl-walkthrough" className="sr-only">
           The findings, chapter by chapter
         </h2>

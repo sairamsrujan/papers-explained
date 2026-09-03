@@ -42,6 +42,20 @@
   .spine-hit {
     min-width: 12px;
   }
+  /*
+   * The drawn spine stays 12px — the width a book spine deserves — on every
+   * pointer, but the hit target extends past it via a pseudo-element, so a
+   * mouse or keyboard user is not aiming at a sliver either. (Coarse pointers
+   * keep the 44px floor below.)
+   */
+  .spine-hit::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    bottom: -2px;
+    left: -10px;
+    right: -10px;
+  }
   @media (pointer: coarse) {
     .spine-hit {
       min-width: 44px;

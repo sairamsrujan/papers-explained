@@ -94,9 +94,12 @@ export function LibraryExplorer() {
         })}
       </div>
 
-      {/* The wall */}
+      {/* The wall. Plain buttons in a group, not a fake listbox: every spine
+          is reachable by Tab and operates with Enter, exactly like the filter
+          chips above. Dimmed spines stay selectable — filtering narrows the
+          ledger, it never locks a paper away. */}
       <div className="mt-6 overflow-x-auto border-t-heavy border-t-rule-heavy pt-6">
-        <div className="flex min-w-max items-end gap-x-3 px-gutter pb-1 md:px-8" role="listbox" aria-label="Papers by year, drawn as spines; height is page count">
+        <div className="flex min-w-max items-end gap-x-3 px-gutter pb-1 md:px-8" role="group" aria-label="Papers by year, drawn as spines; height is page count">
           {COLUMNS.map(({ year, papers }) => (
             <div key={year} className="flex flex-col items-center gap-1">
               <div className="flex items-end gap-x-0.5">
@@ -107,9 +110,8 @@ export function LibraryExplorer() {
                     <motion.button
                       key={p.key}
                       type="button"
-                      role="option"
-                      aria-selected={isSelected}
-                      aria-label={`${p.title}, ${p.year}, ${p.pages} pages`}
+                      aria-pressed={isSelected}
+                      aria-label={`${p.title}, ${p.year}, ${p.pages} pages${dimmed ? ' (outside the current thread filter)' : ''}`}
                       title={p.key}
                       onClick={() => setSelectedKey(p.key)}
                       initial={reduceMotion ? false : { scaleY: 0 }}
@@ -127,7 +129,7 @@ export function LibraryExplorer() {
                   );
                 })}
               </div>
-              <span className={`font-mono text-2xs tabular-nums ${papers.some(matchesThread) ? 'text-ink-500' : 'text-ink-300 opacity-50'}`}>
+              <span className={`font-mono text-2xs tabular-nums ${papers.some(matchesThread) ? 'text-ink-500' : 'text-ink-500 opacity-70'}`}>
                 {year}
               </span>
             </div>
@@ -183,7 +185,7 @@ export function LibraryExplorer() {
       </div>
 
       {/* The ledger — same data, as a table, for readers and screen readers alike */}
-      <h3 className="mt-14 border-t-hair border-t-rule-hair pt-5 font-display text-xl text-ink-900">
+      <h3 className="mt-16 border-t-hair border-t-rule-hair pt-5 font-display text-xl text-ink-900">
         The ledger
       </h3>
       <p className="mt-2 max-w-measure text-ink-700">
@@ -210,14 +212,24 @@ export function LibraryExplorer() {
                   <span className="block text-xs text-ink-500">
                     {p.authors} · {p.venue}
                   </span>
-                  {p.href ? (
-                    <a
-                      href={p.href}
-                      className="text-xs underline decoration-rule-heavy underline-offset-2 hover:text-ink-900"
+                  <span className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedKey(p.key)}
+                      aria-pressed={p.key === selected.key}
+                      className="underline decoration-rule-hair underline-offset-2 hover:text-ink-900"
                     >
-                      Explained here →
-                    </a>
-                  ) : null}
+                      Show on the shelf ↑
+                    </button>
+                    {p.href ? (
+                      <a
+                        href={p.href}
+                        className="underline decoration-rule-heavy underline-offset-2 hover:text-ink-900"
+                      >
+                        Explained here →
+                      </a>
+                    ) : null}
+                  </span>
                 </td>
                 <td className="max-w-measure align-top text-sm text-ink-700">{p.why}</td>
                 <td className="align-top whitespace-nowrap">
@@ -232,7 +244,7 @@ export function LibraryExplorer() {
                       {p.sourceLabel} ↗
                     </a>
                   ) : (
-                    <span className="font-mono text-xs text-ink-300">supplied</span>
+                    <span className="font-mono text-xs text-ink-500">supplied</span>
                   )}
                 </td>
               </tr>
