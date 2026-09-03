@@ -11,6 +11,7 @@ import { Equation } from '@/components/Equation';
 import { Fact } from '@/components/Fact';
 import { Term } from '@/components/Term';
 import { Walkthrough } from '@/components/Walkthrough';
+import { Lineage } from '@/components/viz/Lineage';
 import { figure4 } from '@/data/figure4';
 import { PAPERS } from '@/data/facts';
 
@@ -425,6 +426,20 @@ export default function TransformerPage() {
             },
           ]}
         />
+      </Section>
+
+      <Section title="Where it came from, where it led">
+        <Column>
+          <p className="text-ink-700">
+            The dependency this whole page argues for, drawn once: sequence-to-sequence translation
+            and Bahdanau attention feed in from 2014; retrieval-augmented generation and the
+            open-weight giants carry it forward. Cards without links are deliberate — a paper gets
+            a page only when this site can explain it, not merely name it.
+          </p>
+        </Column>
+        <div className="mt-6">
+          <Lineage />
+        </div>
       </Section>
 
       <Section title="What to take from it">

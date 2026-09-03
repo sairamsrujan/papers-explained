@@ -116,14 +116,14 @@ function KimiSpecs() {
         {KIMI_SPECS.map(({ id, caption }) => (
           <div key={id}>
             <dt className="sr-only">{FACTS[id].label}</dt>
-            <dd className="font-mono text-sm tabular-nums text-chalk-000">
+            <dd className="font-mono text-sm tabular-nums text-ink-900">
               {formatValue(FACTS[id])}
             </dd>
-            <dd className="font-mono text-2xs uppercase tracking-label text-chalk-500">{caption}</dd>
+            <dd className="font-mono text-2xs uppercase tracking-label text-ink-500">{caption}</dd>
           </div>
         ))}
       </dl>
-      <p className="text-xs text-chalk-500">
+      <p className="text-xs text-ink-500">
         Kimi Delta Attention, Attention Residuals and Stable LatentMoE, across{' '}
         {formatValue(FACTS['kimi.sections'])} sections and{' '}
         {formatValue(FACTS['kimi.pages'])} pages. There is no single load-bearing insight to build
@@ -159,7 +159,7 @@ export function Lineage() {
               key={`${from}-${to}`}
               d={`M ${a.x + 46} ${a.y} C ${midX} ${a.y}, ${midX} ${b.y}, ${b.x - 46} ${b.y}`}
               fill="none"
-              className="stroke-rule-ondark"
+              className="stroke-rule-heavy"
               strokeWidth="1.5"
             />
           );
@@ -172,14 +172,14 @@ export function Lineage() {
                 cx={x}
                 cy={y}
                 r={node.tier === 'cited' ? 5 : 8}
-                className={node.href ? 'fill-chalk-000' : 'fill-ground-500'}
+                className={node.href ? 'fill-ink-900' : 'fill-ink-300'}
               />
               <text
                 x={x}
                 y={y - 18}
                 textAnchor="middle"
                 fontSize="12"
-                className={node.href ? 'fill-chalk-000 font-mono' : 'fill-chalk-500 font-mono'}
+                className={node.href ? 'fill-ink-900 font-mono' : 'fill-ink-500 font-mono'}
               >
                 {node.short}
               </text>
@@ -188,7 +188,7 @@ export function Lineage() {
                 y={y + 26}
                 textAnchor="middle"
                 fontSize="10"
-                className="fill-chalk-500 font-mono"
+                className="fill-ink-500 font-mono"
               >
                 {node.year}
               </text>
@@ -203,15 +203,15 @@ export function Lineage() {
             <div
               className={`flex h-full flex-col gap-2 border-hair p-5 transition-colors duration-fast ease-standard ${
                 node.href
-                  ? 'border-rule-ondark bg-ground-800 hover:bg-ground-700'
-                  : 'border-rule-ondark bg-ground-900'
+                  ? 'border-rule-hair bg-paper-100 hover:bg-paper-200'
+                  : 'border-rule-hair bg-paper-000'
               }`}
             >
               <div className="flex items-baseline justify-between gap-3">
-                <span className="font-mono text-2xs uppercase tracking-label text-chalk-500">
+                <span className="font-mono text-2xs uppercase tracking-label text-ink-500">
                   {node.year}
                 </span>
-                <span className="font-mono text-2xs uppercase tracking-label text-chalk-500">
+                <span className="font-mono text-2xs uppercase tracking-label text-ink-500">
                   {node.tier === 'cited'
                     ? 'cited, not explained'
                     : node.tier === 3
@@ -220,16 +220,16 @@ export function Lineage() {
                 </span>
               </div>
               <h3
-                className={`font-display text-xl ${node.href ? 'text-chalk-000' : 'text-chalk-300'}`}
+                className={`font-display text-xl ${node.href ? 'text-ink-900' : 'text-ink-700'}`}
               >
                 {node.title}
               </h3>
-              <p className="text-sm text-chalk-300">{node.note}</p>
+              <p className="text-sm text-ink-700">{node.note}</p>
 
               {node.id === 'kimi' ? <KimiSpecs /> : null}
 
               {node.href ? (
-                <span className="mt-auto pt-2 font-mono text-xs text-chalk-000 underline decoration-rule-ondark underline-offset-4">
+                <span className="mt-auto pt-2 font-mono text-xs text-ink-900 underline decoration-rule-heavy underline-offset-4">
                   Read the explainer
                 </span>
               ) : null}

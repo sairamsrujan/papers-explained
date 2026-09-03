@@ -34,6 +34,31 @@
    * spacing.
    */
   /*
+   * Entrance for drawn figures.
+   *
+   * Pure CSS so the figure is complete in server-rendered HTML and animates
+   * without JavaScript state: elements rise and settle once, staggered with
+   * inline animation-delay. Under `prefers-reduced-motion` the global rule at
+   * the bottom collapses every animation to a single frame — compliance comes
+   * free, the component never checks.
+   */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .rise-in {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rise 420ms cubic-bezier(0.2, 0, 0, 1) backwards;
+  }
+
+  /*
    * The library wall's spines are 12px wide — the width a book spine deserves.
    * On touch devices that is not something a finger can hit, so the hit target
    * widens while the drawn spine keeps its proportions. Same answer as the

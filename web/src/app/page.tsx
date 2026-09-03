@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Lineage } from '@/components/viz/Lineage';
+import { ThreadRiver } from '@/components/viz/ThreadRiver';
 import { MarginStamp } from '@/components/MarginStamp';
 import { allFacts } from '@/data/facts';
 import papers from '@/data/generated/papers.json';
@@ -47,9 +47,18 @@ export default function HomePage() {
           </p>
         </header>
 
-        <div className="mt-16">
-          <Lineage />
-        </div>
+        <section aria-labelledby="river" className="mt-16">
+          <h2 id="river" className="font-display text-2xl text-chalk-000">
+            Fifty-five papers, one river
+          </h2>
+          <p className="mt-3 max-w-measure text-chalk-300">
+            Time flows left to right through five subject streams — one dot per paper, wider water
+            where a year ran deep. Select any dot to read what the paper is remembered for.
+          </p>
+          <div className="mt-6 border-t-heavy border-t-rule-ondark pt-6">
+            <ThreadRiver />
+          </div>
+        </section>
 
         <section className="mt-20 max-w-measure border-t-heavy border-t-rule-ondark pt-8">
           <h2 className="font-display text-2xl text-chalk-000">Start here</h2>
