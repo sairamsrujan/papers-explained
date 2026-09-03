@@ -8,7 +8,7 @@ import papers from '@/data/generated/papers.json';
 export const metadata: Metadata = {
   title: 'Papers, Explained',
   description:
-    'Four machine-learning papers explained from zero background, with figures rebuilt from the papers’ own data.',
+    'Fifty-five landmark AI papers, every one on disk, explained from zero background with figures rebuilt from the papers’ own data.',
 };
 
 export default function HomePage() {
@@ -23,15 +23,16 @@ export default function HomePage() {
       <main id="main" className="min-w-0 flex-1">
         <header className="max-w-measure">
           <p className="font-mono text-2xs uppercase tracking-label text-chalk-500">
-            Four papers · zero background assumed
+            Fifty-five papers · zero background assumed
           </p>
           <h1 className="mt-4 font-display text-4xl text-chalk-000">
             Read the paper, not the summary of the summary.
           </h1>
           <p className="mt-6 text-lg text-chalk-300">
-            Four papers explained in depth, every figure rebuilt from the source PDF — in two cases
-            by decoding the vector data of the published figure itself, because the numbers were
-            never printed anywhere. Each quantity carries the page it came from.
+            Fourteen papers explained in depth with scroll-driven walkthroughs, forty more with
+            interactive profiles — every number read from the checksummed PDF on disk. In two
+            cases the numbers were decoded from the vector data of the published figure itself,
+            because they were never printed anywhere. Each quantity carries the page it came from.
           </p>
           <p className="mt-4 text-chalk-300">
             Alongside them, a map of the open-weight models you can download today and the ideas
@@ -105,7 +106,7 @@ export default function HomePage() {
         <section className="mt-20 max-w-measure border-t-heavy border-t-rule-ondark pt-8">
           <h2 className="font-display text-2xl text-chalk-000">How to check any of this</h2>
           <p className="mt-4 text-chalk-300">
-            {factCount} quantities appear across the four explainer pages, and each one resolves
+            {factCount} quantities appear across the explainer and profile pages, and each one resolves
             through a registry entry naming its paper and its location in it — a table, a section, a
             caption. A test fails the build if any number lacks that citation.
           </p>

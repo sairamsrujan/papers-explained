@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { LINEAGE } from '@/components/viz/Lineage';
 import { allFacts, PAPERS } from '@/data/facts';
+import { PROFILE_SLUGS } from '@/data/profiles';
 
 const ROOT = process.cwd();
 const APP = join(ROOT, 'src', 'app');
@@ -16,12 +17,17 @@ function walk(dir: string): string[] {
 
 /** Every route the app actually defines, as a URL path. */
 const routes = walk(APP)
-  .filter((f) => f.endsWith(`${'page'}.tsx`))
+  .filter((f) => f.endsWith(`${'page'}.tsx`) && !f.includes('[slug]'))
   .map((f) => {
     const rel = relative(APP, f).replace(/\/?page\.tsx$/, '');
     return `/${rel}`.replace(/\/$/, '') || '/';
   })
   .sort();
+
+// The dynamic /paper/[slug] route expands into one URL per profiled paper —
+// each slug backed by a full profile, so each is a built route, not a stub.
+for (const slug of PROFILE_SLUGS) routes.push(`/paper/${slug}`);
+routes.sort();
 
 const sources = walk(join(ROOT, 'src'))
   .filter((f) => /\.tsx?$/.test(f))
@@ -35,19 +41,59 @@ describe('routes', () => {
       '/glossary',
       '/library',
       '/models',
+      '/paper/adam',
+      '/paper/alexnet',
+      '/paper/alphafold2',
+      '/paper/alphago',
       '/paper/alphago-zero',
+      '/paper/alphazero',
       '/paper/attention-is-all-you-need',
+      '/paper/bahdanau',
+      '/paper/batchnorm',
       '/paper/bert',
+      '/paper/chain-of-thought',
+      '/paper/chinchilla',
       '/paper/clip',
       '/paper/ddpm',
+      '/paper/deepseek-r1',
+      '/paper/deepseek-v3',
+      '/paper/dpo',
+      '/paper/dqn',
+      '/paper/flash-attention',
       '/paper/gan',
+      '/paper/gemini1',
+      '/paper/gemma3',
+      '/paper/glm45',
       '/paper/gnn-rag',
+      '/paper/gpt-oss',
+      '/paper/gpt2',
+      '/paper/gpt3',
+      '/paper/gpt4',
+      '/paper/gqa',
+      '/paper/grpo',
+      '/paper/imagenet',
       '/paper/instructgpt',
+      '/paper/layernorm',
+      '/paper/llama1',
+      '/paper/llama2',
+      '/paper/llama3',
+      '/paper/lora',
       '/paper/mamba',
+      '/paper/mistral7b',
+      '/paper/mixtral',
       '/paper/moe',
+      '/paper/olmo2',
+      '/paper/ppo',
+      '/paper/qwen3',
+      '/paper/rag',
       '/paper/resnet',
+      '/paper/rope',
       '/paper/scaling-laws',
       '/paper/sequence-to-sequence',
+      '/paper/t5',
+      '/paper/unet',
+      '/paper/vae',
+      '/paper/vit',
       '/paper/word2vec',
       '/provenance',
       '/styleguide',
@@ -89,7 +135,11 @@ describe('routes', () => {
   it('links only to routes that exist', () => {
     const internal = new Set<string>();
     for (const { text } of sources) {
+      // Both JSX (double-quoted) and data-file (single-quoted) hrefs: the
+      // library's per-paper links live in a .ts module, and a scanner that
+      // only sees one quote style passes vacuously over the other.
       for (const m of text.matchAll(/href="(\/[^"#?]*)"/g)) internal.add(m[1]!);
+      for (const m of text.matchAll(/href='(\/[^'#?]*)'/g)) internal.add(m[1]!);
     }
     const missing = [...internal]
       .map((href) => href.replace(/\/$/, '') || '/')

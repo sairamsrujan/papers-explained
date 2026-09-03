@@ -1,9 +1,10 @@
 # Papers, Explained
 
-Four machine-learning papers explained from zero background, with every figure
-rebuilt from the source PDF and every number traceable to a page in it — plus a
-map of the open-weight models you can download today and the published ideas
-they are assembled from.
+Fifty-five landmark AI papers, every one on disk — fourteen explained in depth
+with scroll-driven architecture walkthroughs, forty more with interactive
+profiles, and every figure rebuilt from the source PDF with every number
+traceable to a page in it — plus a map of the open-weight models you can
+download today and the published ideas they are assembled from.
 
 **Fifty-five PDFs on disk** — four supplied with the project, fifty-one fetched
 with recorded checksums: the model reports this site cites — the open-weight
@@ -64,6 +65,7 @@ cd out && python3 -m http.server 3100
 | `/paper/word2vec` | Scroll-driven walkthrough — meaning as geometry, king − man + woman ≈ queen |
 | `/paper/moe` | Scroll-driven walkthrough — the gate, load balancing, 137B sparse parameters |
 | `/paper/scaling-laws` | Scroll-driven walkthrough — power laws in N, D and C, and the playbook they wrote |
+| `/paper/[slug]` | Interactive profile for each of the other 40 papers — lede, cited stat strip, four scroll-driven chapters (pipeline / bars / loop / hero figures), sourcing footnote |
 | `/paper/sequence-to-sequence` | Tier 1 — Seq2Seq |
 | `/paper/gnn-rag` | Tier 2 — knowledge-graph QA |
 | `/viz/attention-beams` | The Figure 4 visualization, standalone |

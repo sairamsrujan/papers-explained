@@ -3,6 +3,7 @@ import { MODELS } from '@/data/models';
 import { TECHNIQUES } from '@/data/techniques';
 import { allFacts } from '@/data/facts';
 import { NODES } from '@/data/citations';
+import { PROFILES } from '@/data/profiles';
 
 /**
  * A static search index, built at module scope.
@@ -38,6 +39,13 @@ const PAGES: SearchEntry[] = [
   { kind: 'page', title: 'Word2Vec', detail: 'king − man + woman ≈ queen — meaning as geometry', href: '/paper/word2vec/' },
   { kind: 'page', title: 'Mixture-of-Experts', detail: 'A learned gate routes each token to two experts among thousands', href: '/paper/moe/' },
   { kind: 'page', title: 'Scaling Laws', detail: 'Loss as arithmetic — power laws in N, D and C', href: '/paper/scaling-laws/' },
+  ...PROFILES.map((p) => ({
+    kind: 'page' as const,
+    title: p.title,
+    detail: p.description,
+    href: `/paper/${p.slug}/`,
+    keywords: `${p.venue} ${p.slug}`,
+  })),
   { kind: 'page', title: 'Attention Is All You Need', detail: 'The Transformer, explained from zero', href: '/paper/attention-is-all-you-need/' },
   { kind: 'page', title: 'Sequence to Sequence Learning', detail: 'Two LSTMs and the reversal trick', href: '/paper/sequence-to-sequence/' },
   { kind: 'page', title: 'GNN-RAG', detail: 'Graph retrieval for language models', href: '/paper/gnn-rag/' },

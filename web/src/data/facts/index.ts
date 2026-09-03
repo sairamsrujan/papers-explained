@@ -13,6 +13,9 @@ import { mambaFacts } from './mamba';
 import { word2vecFacts } from './word2vec';
 import { moeFacts } from './moe';
 import { scalingLawsFacts } from './scaling-laws';
+import { profileFoundationsFacts } from './profiles-foundations';
+import { profileLanguageFacts } from './profiles-language';
+import { profileFrontierFacts, profileModelsFacts } from './profiles-frontier-models';
 import { type Fact, PAPERS, citationOf, formatValue } from './schema';
 
 export { PAPERS, citationOf, formatValue };
@@ -36,6 +39,10 @@ export const FACTS = {
   ...word2vecFacts,
   ...moeFacts,
   ...scalingLawsFacts,
+  ...profileFoundationsFacts,
+  ...profileLanguageFacts,
+  ...profileFrontierFacts,
+  ...profileModelsFacts,
 } as const;
 
 export type FactId = keyof typeof FACTS;

@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { SiteNav } from '@/components/SiteNav';
+import { PROFILE_SLUGS } from '@/data/profiles';
 import { Lineage, LINEAGE } from '@/components/viz/Lineage';
 import { FACTS } from '@/data/facts';
 
@@ -25,6 +26,9 @@ const routes = walk(join(ROOT, 'src', 'app'))
     const rel = relative(join(ROOT, 'src', 'app'), f).replace(/\/?page\.tsx$/, '');
     return `/${rel}`.replace(/\/$/, '') || '/';
   });
+
+for (const slug of PROFILE_SLUGS) routes.push(`/paper/${slug}`);
+routes.sort();
 
 describe('site navigation', () => {
   /**
