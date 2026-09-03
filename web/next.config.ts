@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   trailingSlash: true,
   reactStrictMode: true,
+  // The production build is served from a project subpath
+  // (https://sairamsrujan.github.io/papers-explained/), so every route and
+  // asset is prefixed. Local dev runs under the same prefix.
+  basePath: '/papers-explained',
 };
 
 export default nextConfig;
